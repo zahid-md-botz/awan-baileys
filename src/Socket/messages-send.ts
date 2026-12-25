@@ -41,7 +41,6 @@ import {
 import { getUrlInfo } from '../Utils/link-preview'
 import { makeKeyedMutex, makeMutex } from '../Utils/make-mutex'
 import { getMessageReportingToken, shouldIncludeReportingToken } from '../Utils/reporting-utils'
-import { interactiveToPlainText, isInteractiveMessage, isPrivateChatJid } from '../Utils/private-chat'
 import {
 	buildMergedTcTokenIndexWrite,
 	computeCsToken,
@@ -1242,6 +1241,14 @@ additionalNodes = meta
 : [...(additionalNodes || []), { tag: 'meta', attrs: { content_type: 'add_on' } }]
 }
 if (additionalNodes && additionalNodes.length > 0) {
+// AWAN: a legacy buttons/list message needs no native_flow `biz`
+// declaration — the bot attaches one for interactive messages.
+// Strip it here so WhatsApp doesn't treat the converted
+// message as a business native_flow message.
+const normalizedRelay = normalizeMessageContent(message)
+if (normalizedRelay?.buttonsMessage || normalizedRelay?.listMessage) {
+additionalNodes = (additionalNodes || []).filter(node => node.tag !== 'biz')
+}
 				;(stanza.content as BinaryNode[]).push(...additionalNodes)
 			}
 
@@ -1534,32 +1541,6 @@ return 'chat_theme'
 					messageId: generateMessageIDV2(sock.user?.id),
 					...options
 				})
-				// AWAN private-chat fallback: WhatsApp 1:1 / self-DM me interactive /
-				// native_flow buttons strip kar deta hai (relay succeed kehta hai,
-				// kuch pahunchta nahi). Is liye private chat me plain text bhejo —
-				// body pehle, button labels numbered list me. Groups waisay hi.
-				if (isPrivateChatJid(jid) && fullMsg.message && isInteractiveMessage(fullMsg.message)) {
-					const plainText = interactiveToPlainText(fullMsg.message)
-					if (plainText) {
-						logger?.warn({ jid }, 'AWAN: interactive buttons private chat me strip ho jate hain — plain text bhej raha hun')
-						const textMsg = await generateWAMessage(jid, { text: plainText }, {
-							logger,
-							userJid,
-							messageId: generateMessageIDV2(sock.user?.id),
-							...options
-						})
-						await relayMessage(jid, textMsg.message!, {
-							messageId: textMsg.key.id!,
-							useCachedGroupMetadata: options.useCachedGroupMetadata,
-							statusJidList: options.statusJidList
-						})
-						if (config.emitOwnEvents) {
-							process.nextTick(async () => {
-								await messageMutex.mutex(() => upsertMessage(textMsg, 'append'))
-							})
-						}
-						return textMsg
-					}
 				}
 				const isEventMsg = 'event' in content && !!content.event
 				const isDeleteMsg = 'delete' in content && !!content.delete

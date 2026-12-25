@@ -1,5 +1,14 @@
 # awan-baileys
 
+## 1.0.1 — private-chat buttons (asli buttons, plain text nahi)
+
+- Fix: private chat (1:1/self-DM) me ab asli buttons aate hain — plain-text fallback hata diya.
+- 1–3 quick-reply buttons -> buttonsMessage; zyada buttons / list -> listMessage; carousel -> listMessage (aik row per card); sirf link/copy button ho to text.
+- Conversion `generateWAMessageFromContent` me hai — wahi jagah jahan se bot ke saare button sends guzarte hain (sendBtns / carousel, relayMessage). `sendMessage` wala plain-text hook hata diya (bot ke button path par lagta hi nahi tha — bot buttons `relayMessage` se bhejta hai).
+- `relayMessage` me legacy buttons/list message se `biz` native_flow node hata diya jata hai.
+- Button ids waisay hi rehte hain — tap `buttonsResponseMessage` / `listResponseMessage` banke wapas aata hai, bot pehle se handle karta hai.
+- Checks: converter ke 6/6 cases pass, changed lib files `node --check` pass. kb live test abhi baaki hai.
+
 ## 1.0.0
 
 - Initial branding fork maintained by MUHAMMAD ZAHID.

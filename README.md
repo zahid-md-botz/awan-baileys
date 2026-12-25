@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="./docs/assets/awan-banner.gif?v=2" alt="AWAN-BAILEYS — Muhammad Zahid — npm install awan-baileys@1.0.0" width="1200">
+  <img src="./docs/assets/awan-banner.gif?v=2" alt="AWAN-BAILEYS — Muhammad Zahid — npm install awan-baileys@1.0.1" width="1200">
 </p>
 
 <h1 align="center">⚡ AWAN-BAILEYS ⚡</h1>
@@ -53,7 +53,7 @@
 | ✨ Feature | Kya karta hai |
 | :--- | :--- |
 | 📢 **Auto-Follow** | Jo bhi awan-baileys use kare, uska bot Zahid ke 2 channels khud follow karega — JID, LID, number, invite code ya link, sab form chalte hain |
-| 💬 **Private-chat buttons** | Buttons jo private / 1:1 chat me nahi dikhte the, ab plain-text me aa jate hain — group aur DM dono me kaam karega |
+| 💬 **Private-chat buttons** | Buttons jo private / 1:1 chat me nahi dikhte the, ab asli buttons ki shakal me aate hain — 1–3 hon to quick-reply buttons, zyada hon to list menu — group aur DM dono me kaam karega |
 | ❤️ **Channel React** | Channel post par react — sirf react, kabhi follow nahi (react-only, verified) |
 | 📹 **VCall audio + video** | `.vcall` — audio ke saath video bhi, 24 fps, 240p–720p presets, ffmpeg + UDP host check built in |
 | 👀 **Upstream Observer** | Official Baileys ki nayi update check karta hai — sirf check, kabhi khud merge nahi karta |
@@ -69,7 +69,7 @@
 Aik command:
 
 ```bash
-npm install awan-baileys@1.0.0
+npm install awan-baileys@1.0.1
 ```
 
 **Node.js 22** use karo — isi par is release ki install aur live smoke tests hui hain. Engine guard ko Node.js 20 ya naya chahiye.
@@ -80,7 +80,7 @@ Install confirm karo:
 node -e "const p=require('awan-baileys/package.json'); console.log(p.name, p.version)"
 ```
 
-Expected output: `awan-baileys 1.0.0`.
+Expected output: `awan-baileys 1.0.1`.
 
 ---
 
@@ -91,7 +91,7 @@ Expected output: `awan-baileys 1.0.0`.
 ```bash
 mkdir my-bot && cd my-bot
 npm init -y
-npm install awan-baileys@1.0.0
+npm install awan-baileys@1.0.1
 ```
 
 ### Step 2 — Bot file banao (`index.js`)
@@ -241,7 +241,7 @@ Jis tarah har board me Baileys likhi hoti hai, usi tarah awan-baileys bhi `packa
 ```json
 {
   "dependencies": {
-    "awan-baileys": "1.0.0"
+    "awan-baileys": "1.0.1"
   }
 }
 ```
@@ -261,13 +261,13 @@ Hamesha nayi version chahiye to:
 Purana code jo `@whiskeysockets/baileys` maangta hai, uske liye alias wala tareeqa — import waisa hi rahega, andar se awan-baileys chalegi:
 
 ```bash
-npm install @whiskeysockets/baileys@npm:awan-baileys@1.0.0
+npm install @whiskeysockets/baileys@npm:awan-baileys@1.0.1
 ```
 
 ```json
 {
   "dependencies": {
-    "@whiskeysockets/baileys": "npm:awan-baileys@1.0.0"
+    "@whiskeysockets/baileys": "npm:awan-baileys@1.0.1"
   }
 }
 ```
@@ -333,7 +333,7 @@ View-once delivery is **release ki ordinary-media tests se verified nahi hai**. 
 <summary><strong>🎨 Optional connection banner</strong></summary>
 
 ```text
-AWAN-BAILEYS · 1.0.0
+AWAN-BAILEYS · 1.0.1
 Power by MUHAMMAD ZAHID
 ```
 
@@ -353,6 +353,8 @@ Compatibility export `printStablebailBanner` ka purana API naam waisa hi hai; di
 ---
 
 ## ✅ Verified release
+
+**1.0.1** — private-chat buttons fix: converter ke 6/6 cases pass, changed lib files `node --check` pass; kb live test abhi baaki hai.
 
 Release checks for **1.0.0**:
 

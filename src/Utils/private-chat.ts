@@ -1,15 +1,25 @@
 /**
- * AWAN private-chat fallback.
+ * AWAN private-chat buttons.
  *
  * WhatsApp strips interactive / native_flow button messages sent to a 1:1
  * or self-DM chat from a non-business sender — the relay "succeeds" but
  * nothing ever arrives, so the bot stays silent with no error. Groups show
  * the same buttons fine.
  *
- * Fix (Dec-18 bot fallback, now inside awan-baileys itself): when a message
- * with buttons / interactive content is sent to a private chat, send a
- * plain-text version instead — body text first, then the button labels as a
- * numbered list — so the message always arrives. Groups are unchanged.
+ * Fix: in a private chat, convert the interactive message to the button
+ * format WhatsApp actually renders for a regular account —
+ *   - 1–3 quick-reply buttons  -> `buttonsMessage` (real tappable buttons)
+ *   - more buttons, or a list   -> `listMessage` (tap "Options", pick a row)
+ *   - carousel results          -> `listMessage`, one row per card
+ *   - no tappable button at all -> plain text (last resort only)
+ * The button/list ids are kept exactly as the bot sent them, so a tap comes
+ * back as `buttonsResponseMessage` / `listResponseMessage`, which the bot
+ * already handles. Groups are unchanged.
+ *
+ * The conversion lives in `generateWAMessageFromContent` (Utils/messages),
+ * the one place every button send goes through — the bot builds its buttons
+ * with `generateWAMessageFromContent` + `relayMessage`, NOT with
+ * `sendMessage`, so a hook in `sendMessage` alone never sees them.
  */
 
 const WRAPPERS = ['viewOnceMessage', 'viewOnceMessageV2', 'ephemeralMessage', 'documentWithCaptionMessage'] as const
@@ -49,32 +59,90 @@ const textOf = (value: unknown): string | undefined => {
 	return undefined
 }
 
-const buttonLabel = (button: unknown): string | undefined => {
+type AwanButtonKind = 'quick_reply' | 'cta_url' | 'cta_copy' | 'other'
+
+type AwanButton = {
+	id: string
+	label: string
+	kind: AwanButtonKind
+	url?: string
+	copyCode?: string
+}
+
+const parseButtonParams = (raw: unknown): Record<string, unknown> | null => {
+	if (typeof raw !== 'string' || !raw.trim()) {
+		return null
+	}
+	try {
+		const parsed: unknown = JSON.parse(raw)
+		return parsed && typeof parsed === 'object' ? (parsed as Record<string, unknown>) : null
+	} catch {
+		return null
+	}
+}
+
+/**
+ * One button out of any shape the bot sends:
+ * native-flow `{ name, buttonParamsJson }` (the bot's real shape — the field
+ * is `buttonParamsJson`, not `params_json`), hydrated `{ buttonText }`,
+ * or legacy `{ buttonId, buttonText }`.
+ */
+const extractButton = (button: unknown, index: number): AwanButton | null => {
 	if (!button || typeof button !== 'object') {
-		return undefined
+		return null
 	}
 	const b = button as Record<string, unknown>
-	// Quick-reply / reply buttons: { buttonText: { displayText } }
-	const fromText = textOf(b.buttonText) || textOf(b.hydratedButtonText)
-	if (fromText) {
-		return fromText
-	}
-	// Native-flow buttons carry JSON params: { params_json: '{"id":..,"display_text":..}' }
-	if (typeof b.params_json === 'string') {
-		try {
-			const parsed = JSON.parse(b.params_json) as Record<string, unknown>
-			return textOf(parsed.display_text) || textOf(parsed.displayText) || (typeof parsed.id === 'string' ? parsed.id : undefined)
-		} catch {
-			// not JSON — fall through
+	const params =
+		parseButtonParams(b.buttonParamsJson) || parseButtonParams(b.params_json) || parseButtonParams(b.paramsJson)
+	const name = typeof b.name === 'string' ? b.name : ''
+	let label = textOf(b.buttonText) || textOf(b.hydratedButtonText)
+	let id = typeof b.buttonId === 'string' ? b.buttonId : ''
+	let url: string | undefined
+	let copyCode: string | undefined
+	if (params) {
+		label = label || textOf(params.display_text) || textOf(params.displayText)
+		id = id || (typeof params.id === 'string' ? params.id : '')
+		if (typeof params.url === 'string' && params.url.trim()) {
+			url = params.url
+		}
+		if (typeof params.copy_code === 'string') {
+			copyCode = params.copy_code
 		}
 	}
-	if (typeof b.name === 'string' && b.name.trim()) {
-		return b.name
+	if (!label) {
+		label = name || id || `Option ${index + 1}`
 	}
-	if (typeof b.buttonId === 'string' && b.buttonId.trim()) {
-		return b.buttonId
+	if (!id) {
+		id = `btn_${index}`
 	}
-	return undefined
+	let kind: AwanButtonKind = 'quick_reply'
+	if (name === 'cta_url' || url) {
+		kind = 'cta_url'
+	} else if (name === 'cta_copy' || copyCode !== undefined) {
+		kind = 'cta_copy'
+	} else if (name && name !== 'quick_reply') {
+		kind = 'other'
+	}
+	return { id, label, kind, ...(url ? { url } : {}), ...(copyCode !== undefined ? { copyCode } : {}) }
+}
+
+const collectButtons = (buttons: unknown): AwanButton[] => {
+	if (!Array.isArray(buttons)) {
+		return []
+	}
+	const out: AwanButton[] = []
+	buttons.forEach((btn, i) => {
+		const b = extractButton(btn, i)
+		if (b) {
+			out.push(b)
+		}
+	})
+	return out
+}
+
+const buttonLabel = (button: unknown): string | undefined => {
+	const b = extractButton(button, 0)
+	return b?.label
 }
 
 const pushLabels = (labels: string[], buttons: unknown) => {
@@ -111,10 +179,158 @@ export const isInteractiveMessage = (message: unknown): boolean => {
 	return INTERACTIVE_KEYS.some(key => key in inner)
 }
 
+type AwanInteractiveParts = {
+	headerTitle?: string
+	body: string
+	footer?: string
+	buttons: AwanButton[]
+	cards: { title: string; text: string; buttons: AwanButton[] }[]
+}
+
+const extractInteractiveParts = (message: unknown): AwanInteractiveParts | null => {
+	if (!message || typeof message !== 'object') {
+		return null
+	}
+	const inner = unwrap(message as Record<string, unknown>)
+	// Already a legacy button/list message — nothing to convert.
+	if (inner.buttonsMessage || inner.listMessage) {
+		return null
+	}
+	const parts: AwanInteractiveParts = { body: '', buttons: [], cards: [] }
+
+	const interactive = inner.interactiveMessage as Record<string, unknown> | undefined
+	if (interactive) {
+		const header = interactive.header as Record<string, unknown> | undefined
+		parts.headerTitle = textOf(header?.title) || textOf(header?.subtitle)
+		parts.body = textOf(interactive.body) || ''
+		parts.footer = textOf(interactive.footer)
+		const nativeFlow = interactive.nativeFlowMessage as Record<string, unknown> | undefined
+		parts.buttons = collectButtons(nativeFlow?.buttons)
+		if (!parts.buttons.length) {
+			parts.buttons = collectButtons(interactive.buttons)
+		}
+		const carousel = interactive.carouselMessage as Record<string, unknown> | undefined
+		if (carousel && Array.isArray(carousel.cards)) {
+			for (const card of carousel.cards as Array<Record<string, unknown>>) {
+				const cardHeader = card.header as Record<string, unknown> | undefined
+				const cardNative = card.nativeFlowMessage as Record<string, unknown> | undefined
+				parts.cards.push({
+					title: textOf(cardHeader?.title) || '',
+					text: textOf(card.body) || '',
+					buttons: collectButtons(cardNative?.buttons)
+				})
+			}
+		}
+	}
+
+	const template = inner.templateMessage as Record<string, unknown> | undefined
+	const hydrated = template?.hydratedTemplate as Record<string, unknown> | undefined
+	if (hydrated) {
+		if (!parts.body) {
+			parts.body = textOf(hydrated.hydratedContentText) || ''
+		}
+		if (!parts.footer) {
+			parts.footer = textOf(hydrated.hydratedFooterText)
+		}
+		if (!parts.buttons.length) {
+			parts.buttons = collectButtons(hydrated.hydratedButtons)
+		}
+	}
+
+	if (!parts.body && !parts.buttons.length && !parts.cards.length) {
+		return null
+	}
+	return parts
+}
+
+const slice = (value: string | undefined, max: number): string => (value || '').slice(0, max)
+
+/**
+ * Convert an interactive / native_flow message to the button format WhatsApp
+ * renders in a 1:1 chat. Returns the replacement message content, or null
+ * when no conversion applies (already a buttons/list message, or nothing
+ * readable could be extracted — caller then keeps the original unchanged).
+ * Button ids are preserved, so taps come back as buttons/list responses.
+ */
+export const interactiveToButtons = (message: unknown): Record<string, unknown> | null => {
+	const parts = extractInteractiveParts(message)
+	if (!parts) {
+		return null
+	}
+	const quick = parts.buttons.filter(b => b.kind === 'quick_reply')
+	const cta = parts.buttons.filter(b => b.kind !== 'quick_reply')
+
+	// Carousel results: one list row per card.
+	if (parts.cards.length) {
+		const rows = parts.cards.map((card, i) => ({
+			rowId: card.buttons[0]?.id || `card_${i}`,
+			title: slice(card.title || card.text || `Result ${i + 1}`, 24),
+			description: slice(card.text, 72)
+		}))
+		return {
+			listMessage: {
+				title: slice(parts.headerTitle || 'Results', 60),
+				description: parts.body || parts.cards.map(c => c.title).join('\n'),
+				buttonText: 'Options',
+				listType: 1,
+				...(parts.footer ? { footerText: parts.footer } : {}),
+				sections: [{ title: 'Results', rows }]
+			}
+		}
+	}
+
+	// 1–3 quick-reply buttons and no link/copy buttons: real quick-reply buttons.
+	if (quick.length > 0 && quick.length <= 3 && !cta.length) {
+		return {
+			buttonsMessage: {
+				contentText: parts.body,
+				...(parts.footer ? { footerText: parts.footer } : {}),
+				buttons: quick.map(b => ({
+					buttonId: b.id,
+					buttonText: { displayText: slice(b.label, 20) },
+					type: 1
+				})),
+				headerType: parts.headerTitle ? 2 : 1,
+				...(parts.headerTitle ? { text: parts.headerTitle } : {})
+			}
+		}
+	}
+
+	// More buttons, or a mix with link/copy buttons: a list menu. A link or
+	// copy button cannot be a row (a tap would send a wrong id to the bot),
+	// so its link/code stays visible as text under the body.
+	const rows = quick.map(b => ({ rowId: b.id, title: slice(b.label, 24), description: '' }))
+	let description = parts.body
+	for (const b of cta) {
+		if (b.kind === 'cta_url' && b.url) {
+			description += `\n${b.label}: ${b.url}`
+		} else if (b.kind === 'cta_copy' && b.copyCode !== undefined) {
+			description += `\n${b.label}: ${b.copyCode}`
+		}
+	}
+	if (!rows.length) {
+		// No tappable button at all — plain text is the only thing that arrives.
+		const text = [description, parts.footer].filter(Boolean).join('\n\n')
+		return text ? { text } : null
+	}
+	return {
+		listMessage: {
+			title: slice(parts.headerTitle || 'Menu', 60),
+			description,
+			buttonText: 'Options',
+			listType: 1,
+			...(parts.footer ? { footerText: parts.footer } : {}),
+			sections: [{ title: 'Options', rows }]
+		}
+	}
+}
+
 /**
  * Plain-text version of a button / interactive message: body first, then
- * each button label as a numbered line. Returns null when nothing readable
- * could be extracted (caller then sends the original message unchanged).
+ * each button label as a numbered line. Kept as a helper for callers that
+ * explicitly want text; the private-chat path now sends real buttons
+ * (see `interactiveToButtons`). Returns null when nothing readable could
+ * be extracted.
  */
 export const interactiveToPlainText = (message: unknown): string | null => {
 	if (!message || typeof message !== 'object') {

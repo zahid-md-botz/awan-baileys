@@ -31,6 +31,7 @@ import { isJidGroup, isJidNewsletter, isJidStatusBroadcast, jidNormalizedUser } 
 import { sha256 } from './crypto'
 import { generateMessageIDV2, getKeyAuthor, unixTimestampSeconds } from './generics'
 import type { ILogger } from './logger'
+import { interactiveToButtons, isPrivateChatJid } from './private-chat'
 import {
 	downloadContentFromMessage,
 	encryptedStream,
@@ -610,6 +611,16 @@ export const generateWAMessageContent = async (
 				initiatedByMe: true
 			}
 		}
+	} else if (
+		hasNonNullishProperty(message, 'interactiveMessage') ||
+		hasNonNullishProperty(message, 'buttonsMessage') ||
+		hasNonNullishProperty(message, 'listMessage') ||
+		hasNonNullishProperty(message, 'templateMessage')
+	) {
+		// Already-built button / interactive content (e.g. from the bot):
+		// pass it through as-is. The private-chat conversion happens in
+		// generateWAMessageFromContent.
+		m = message as WAMessageContent
 	} else {
 		m = await prepareWAMessageMedia(message, options)
 	}
@@ -687,6 +698,19 @@ export const generateWAMessageFromContent = (
 	message: WAMessageContent,
 	options: MessageGenerationOptionsFromContent
 ) => {
+	// AWAN private-chat buttons: WhatsApp strips native_flow interactive
+	// messages in 1:1 / self-DM from a non-business sender. Convert them to
+	// the button format that renders there (buttonsMessage / listMessage).
+	// This is the one place every button send goes through — the bot builds
+	// its buttons with generateWAMessageFromContent + relayMessage, and
+	// sendMessage reaches here too. Groups are unchanged.
+	if (isPrivateChatJid(jid)) {
+		const converted = interactiveToButtons(message)
+		if (converted) {
+			message = converted as WAMessageContent
+		}
+	}
+
 	// set timestamp to now
 	// if not specified
 	if (!options.timestamp) {
