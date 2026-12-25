@@ -1,7 +1,7 @@
 {
   "name": "awan-baileys",
   "type": "module",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "AWAN Baileys — WhatsApp Web library maintained by MUHAMMAD ZAHID",
   "keywords": [
     "whatsapp",

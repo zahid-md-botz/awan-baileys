@@ -56,14 +56,22 @@ function pickVideoConfig(dims) {
   return { width: c.width, height: c.height, frameRate: VIDEO_FPS };
 }
 
-// ---- HIROBOT ka voip module (ESM -> dynamic import) ----
+// ---- AWAN voip module (ESM -> dynamic import) ----
+// Pehle awan-baileys ke saath bundled engine (lib/voip, npm se aata hai),
+// phir bot ke apne lib/voip (purana tareeqa).
 let VoipClass = null;
 async function loadVoip() {
   if (!VoipClass) {
-    const file = path.join(__dirname, "../lib/voip/index.js");
-    if (!fs.existsSync(file)) throw new Error("lib/voip/index.js nahi mili (lib/voip folder upload nahi hua)");
-    const mod = await import(require("url").pathToFileURL(file).href);
-    VoipClass = mod.default;
+    try {
+      const bundled = await import("awan-baileys/lib/voip/index.js");
+      if (bundled && bundled.default) VoipClass = bundled.default;
+    } catch {}
+    if (!VoipClass) {
+      const file = path.join(__dirname, "../lib/voip/index.js");
+      if (!fs.existsSync(file)) throw new Error("voip engine nahi mila — awan-baileys ke saath bundled lib/voip hona chahiye, ya bot ke paas apna lib/voip/index.js");
+      const mod = await import(require("url").pathToFileURL(file).href);
+      VoipClass = mod.default;
+    }
   }
   return VoipClass;
 }
@@ -171,7 +179,9 @@ cmd({
     const h = await checkAwanVoipHost();
     host = `ffmpeg: ${h.ffmpeg ? "✅" : "❌"} | UDP: ${h.udp ? "✅" : "❌"} | audio: ${h.canAudio ? "✅" : "❌"} | video: ${h.canVideo ? "✅" : "❌"}\n${h.reason}`;
   } catch (e) { host = "host check fail: " + (e?.message || e); }
-  await ctx.reply("✅ vcall plugin load hai. voip: " + fs.existsSync(path.join(__dirname, "../lib/voip/index.js")) + "\n" + host);
+  let voipOk = false;
+  try { await loadVoip(); voipOk = true; } catch {}
+  await ctx.reply("✅ vcall plugin load hai. voip engine: " + (voipOk ? "mil gaya (bundled / bot lib)" : "nahi mila") + "\n" + host);
 });
 
 // ---------------- .vcall ----------------

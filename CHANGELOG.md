@@ -1,5 +1,13 @@
 # awan-baileys
 
+## 1.0.2 — private-chat CTA buttons + vcall engine bundled
+
+- Fix: private chat me channel link aur copy button ab ASLI button hain — 1–3 buttons hon to `buttonsMessage` me link/copy native-flow button (type 2 + nativeFlowInfo) aata hai, text nahi. Screenshot wala list menu (10 categories) bhi `listMessage` banke dikhta hai.
+- Naya: poora voip engine library ke saath bundled — `lib/voip/` (52 files, bot ki lib/voip se, `wahab` 0). `shim/baileys-resolve.js` me `awan-baileys` pehle hai.
+- Naya: vcall plugin (`examples/vcall.js`) engine ko library se load karta hai (`awan-baileys/lib/voip/index.js`); bot ka apna `lib/voip` fallback hai. `createAwanVoip()` bhi yehi order use karta hai. Audio par reply -> audio call, video par reply -> video call.
+- Panel ki had waisi hi: inbound UDP band ho (Railway/Vercel) to invite jayega, media nahi chalegi — `.vping` yehi batata hai.
+- Checks: converter 8 cases pass, bundled voip engine import + `createAwanVoip()` se Voip instance bana, changed lib files `node --check` pass. New-bot A-to-Z live test abhi baaki hai.
+
 ## 1.0.1 — private-chat buttons (asli buttons, plain text nahi)
 
 - Fix: private chat (1:1/self-DM) me ab asli buttons aate hain — plain-text fallback hata diya.

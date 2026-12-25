@@ -2,7 +2,15 @@
  * AWAN vcall (voice + video call) — audio + video, kisi bhi panel par
  * chalne ke liye banaya gaya, panel ki had ke saath.
  *
- * Jo files padhi gayi hain (bot ki lib/voip):
+ * Poora voip engine ab library ke saath bundled hai — `lib/voip/` (52
+ * files: media/WaAudioEngine.js + WaVideoEngine.js, relay/WaManualRelay.js,
+ * call/*, signaling/*, crypto/*, shim/*). Koi bhi bot jo awan-baileys
+ * install kare, usko alag se lib/voip copy nahi karna — vcall plugin
+ * (`examples/vcall.js`) engine ko library se hi load kar leta hai.
+ * Audio wale message par reply karke `.vcall` karo to audio call, video
+ * wale par reply karke karo to video call — plugin yehi karta hai.
+ *
+ * Engine ki files (bot ki lib/voip se li gayi hain):
  * - media/WaAudioEngine.js — ffmpeg se audio decode, opus codec
  * - media/WaVideoEngine.js — ffmpeg -> libx264 baseline H264, 24fps,
  *   scale/pad, IDR keyframes, RTP se video AU bhejta hai
@@ -10,13 +18,7 @@
  * - relay/WaManualRelay.js — node:dgram UDP4 socket, DTLS, SCTP, STUN
  * - call/WaCallMediaSession.js, signaling/* — call invite / signalling
  * - index.js — video presets, upgradeToVideo, peer_video, playlist
- *
- * Is liye video system pehle se bot ki lib/voip me maujood hai — doosri
- * Baileys me sirf audio tha, is liye ye video wala hissa awan-baileys
- * me laaya gaya hai. Poora 62-file voip engine library me copy nahi
- * kiya — wo ffmpeg + opus + UDP relay hai, bot ke lib/voip me rehta hai.
- * Library deti hai: video config, host check, aur voip loader jo
- * awan-baileys ko pehle dhoondhta hai.
+ * - shim/baileys-resolve.js — awan-baileys PEHLE dhoondhta hai
  *
  * PANEL KI HAD (imaandari se):
  * Media UDP par chalta hai (WaManualRelay dgram udp4). Jis panel par
@@ -129,13 +131,31 @@ export const checkAwanVoipHost = async (): Promise<AwanVoipHostCheck> => {
 }
 
 /**
- * Bot ke lib/voip engine ko load karo (dynamic import, ESM).
- * Pehle bot ke diye hue paths, phir aam jagah. Na mile to saaf error.
+ * Voip engine ko load karo (dynamic import, ESM). Pehle library ke saath
+ * bundled engine (`awan-baileys/lib/voip`), phir is file ke saath wala
+ * `lib/voip`, phir bot ke diye hue paths / bot ka apna `lib/voip`.
+ * Na mile to saaf error.
  */
 export const createAwanVoip = async (conn: unknown, opts: Record<string, unknown> = {}, voipPaths: string[] = []) => {
 	const path = await import('node:path')
 	const fs = await import('node:fs')
 	const { pathToFileURL } = await import('node:url')
+	const voipOpts = { voipLogLevel: 'info', maxConcurrentCalls: AWAN_VCALL.maxParallel, ...opts }
+	// 1. Bundled engine — npm se install hui awan-baileys ke saath aata hai.
+	try {
+		const bundled = await import('awan-baileys/lib/voip/index.js')
+		if (bundled?.default) {
+			return new bundled.default(conn, voipOpts)
+		}
+	} catch {}
+	// 2. Is file ke saath wala lib/voip (repo se seedha chal raha ho to).
+	try {
+		const here = await import(new URL('../voip/index.js', import.meta.url).href)
+		if (here?.default) {
+			return new here.default(conn, voipOpts)
+		}
+	} catch {}
+	// 3. Bot ke diye hue paths / bot ka apna lib/voip (purana tareeqa).
 	const candidates = [
 		...voipPaths,
 		path.join(process.cwd(), 'lib/voip/index.js'),
@@ -150,7 +170,7 @@ export const createAwanVoip = async (conn: unknown, opts: Record<string, unknown
 		if (!VoipClass) {
 			throw new Error('lib/voip/index.js me default export nahi mila')
 		}
-		return new VoipClass(conn, { voipLogLevel: 'info', maxConcurrentCalls: AWAN_VCALL.maxParallel, ...opts })
+		return new VoipClass(conn, voipOpts)
 	}
-	throw new Error('lib/voip/index.js nahi mili (lib/voip folder upload nahi hua) — vcall ke liye voip engine bot ke paas hona chahiye')
+	throw new Error('voip engine nahi mila — awan-baileys ke saath bundled lib/voip hona chahiye, ya bot ke paas apna lib/voip/index.js')
 }
