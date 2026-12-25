@@ -1,0 +1,31 @@
+name: Publish
+
+# Manual publish to npm — mobile-friendly, no terminal needed.
+# Pehli baar publish karne ke liye:
+# 1. npmjs.com par account banao, email verify karo.
+# 2. npmjs.com -> profile -> Access Tokens -> Granular token banao
+#    (package: awan-baileys, permission: Read and write).
+# 3. GitHub repo -> Settings -> Secrets and variables -> Actions ->
+#    New repository secret: naam NPM_TOKEN, value token.
+# 4. GitHub repo -> Actions -> Publish -> Run workflow.
+# Uske baad package https://www.npmjs.com/package/awan-baileys par dikhega.
+# Baad me token ki jagah Trusted Publisher bhi laga sakte ho
+# (package Settings -> Trusted Publisher -> ye repo + ye workflow).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: 'https://registry.npmjs.org'
+      - run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
