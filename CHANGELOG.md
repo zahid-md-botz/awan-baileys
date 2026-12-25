@@ -12,7 +12,7 @@
 No npm publication or live-account migration is included in this release.
 
 ## 1.0.0 — awan-baileys
-- Rename: wahab-baileys -> awan-baileys (package, banner, README, NOTICE, tests, docs assets). Maintainer: Muhammad Zahid.
+ - Rename: purani fork se awan-baileys (package, banner, README, NOTICE, tests, docs assets). Maintainer: Muhammad Zahid.
 - Newsletter follow fix: action queries (join/leave/mute/unmute) ka non-JSON jawab ab parse error nahi.
 - Naya: newsletterAutoFollow / newsletterFollowFromUrl, newsletterReactToLatest (react sirf react, follow kabhi nahi).
 - Naya: private-chat fallback — 1:1/self-DM me buttons ki jagah plain text.

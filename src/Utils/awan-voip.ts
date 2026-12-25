@@ -66,7 +66,7 @@ export const pickAwanVideoConfig = (dims: { w: number; h: number } | null): Awan
 /**
  * Voip engine Baileys ko kis order me dhoondhe — awan-baileys PEHLE.
  * Bot ki lib/voip/shim/baileys-resolve.js me yehi list thi, usme
- * 'awan-baileys' tha hi nahi (sirf baileys / wahab-baileys / adiwajshing /
+ * 'awan-baileys' tha hi nahi (sirf baileys / adiwajshing /
  * itsliaaa), is liye voip awan-baileys ko kabhi pakadta hi nahi tha.
  */
 export const AWAN_BAILEYS_CANDIDATES = ['awan-baileys', 'baileys', '@whiskeysockets/baileys', '@itsliaaa/baileys'] as const

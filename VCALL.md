@@ -22,7 +22,7 @@ nahi chalegi. Chahiye: (1) inbound UDP khula, (2) ffmpeg PATH par,
 
 ## Voip shim fix (bot me 1 line)
 Bot ki `lib/voip/shim/baileys-resolve.js` me candidates ye the:
-`baileys, wahab-baileys, @adiwajshing/baileys, @itsliaaa/baileys` —
+`baileys, @adiwajshing/baileys, @itsliaaa/baileys` —
 `awan-baileys` tha hi nahi, is liye voip awan-baileys ko pakadta hi nahi tha.
 Us file me pehle number par `'awan-baileys'` daalo. Library me yehi
 order `AWAN_BAILEYS_CANDIDATES` me hai.

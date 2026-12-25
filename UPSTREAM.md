@@ -12,7 +12,7 @@
 3. Test pass ho to hi adopt karo. Auto-merge kabhi nahi.
 
 ## Is fork me jo fixes add hain
-- Naam: wahab-baileys -> awan-baileys, har jagah. Author: Muhammad Zahid.
+- Naam: purani fork se awan-baileys, har jagah. Author: Muhammad Zahid.
 - Newsletter follow fix (mex.ts): follow/unfollow/mute/unmute ka non-JSON jawab ab 'Failed to parse WMex response' nahi deta.
 - Auto-follow: `newsletterAutoFollow(channels)` — link/invite/JID se follow, aik fail ho to baaki rukte nahi.
 - Private-chat buttons fallback (private-chat.ts): 1:1/self-DM me interactive buttons ki jagah plain text, body + numbered buttons. Group waisa hi.
