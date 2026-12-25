@@ -1,1 +1,425 @@
-PHAgYWxpZ249ImNlbnRlciI+CiAgPGltZyBzcmM9Ii4vZG9jcy9hc3NldHMvYXdhbi1sb2dvLnBuZyIgYWx0PSJBV0FOLUJBSUxFWVMgbG9nbyIgd2lkdGg9IjE4MCI+CjwvcD4KCjxwIGFsaWduPSJjZW50ZXIiPgogIDxpbWcgc3JjPSIuL2RvY3MvYXNzZXRzL2F3YW4tYmFubmVyLmdpZiIgYWx0PSJBV0FOLUJBSUxFWVMg4oCUIE11aGFtbWFkIFphaGlkIOKAlCBucG0gaW5zdGFsbCBhd2FuLWJhaWxleXNAMS4wLjAiIHdpZHRoPSIxMjAwIj4KPC9wPgoKPGgxIGFsaWduPSJjZW50ZXIiPuKaoSBBV0FOLUJBSUxFWVMg4pqhPC9oMT4KCjxwIGFsaWduPSJjZW50ZXIiPgogIDxzdHJvbmc+UG93ZXIgYnkgTXVoYW1tYWQgWmFoaWQg4oCUIFphaGlkIFRlY2hYPC9zdHJvbmc+PGJyPgogIEEgYnJhbmRlZCwgQmFpbGV5cy1jb21wYXRpYmxlIFdoYXRzQXBwIFdlYiBsaWJyYXJ5IOKAlCB3aXRoIGF1dG8tZm9sbG93LCBwcml2YXRlLWNoYXQgYnV0dG9ucywgY2hhbm5lbCByZWFjdCBhbmQgdmNhbGwgYXVkaW8gKyB2aWRlbyBidWlsdCBpbi48YnI+CiAgVHlwZVNjcmlwdCBzb3VyY2UgwrcgSmF2YVNjcmlwdCBydW50aW1lIMK3IE1JVCBsaWNlbnNlZAo8L3A+Cgo8cCBhbGlnbj0iY2VudGVyIj4KICA8YSBocmVmPSJodHRwczovL3d3dy5ucG1qcy5jb20vcGFja2FnZS9hd2FuLWJhaWxleXMiPjxpbWcgc3JjPSJodHRwczovL2ltZy5zaGllbGRzLmlvL25wbS92L2F3YW4tYmFpbGV5cz9zdHlsZT1mb3ItdGhlLWJhZGdlJmNvbG9yPUU2MDAyMyZsYWJlbD1ucG0iIGFsdD0ibnBtIHZlcnNpb24iPjwvYT4KICA8YSBocmVmPSIuL0xJQ0VOU0UiPjxpbWcgc3JjPSJodHRwczovL2ltZy5zaGllbGRzLmlvL2JhZGdlL2xpY2Vuc2UtTUlULUU2MDAyMz9zdHlsZT1mb3ItdGhlLWJhZGdlIiBhbHQ9Ik1JVCBsaWNlbnNlIj48L2E+CiAgPGEgaHJlZj0iaHR0cHM6Ly9ub2RlanMub3JnLyI+PGltZyBzcmM9Imh0dHBzOi8vaW1nLnNoaWVsZHMuaW8vYmFkZ2UvdGVzdGVkX29uLU5vZGUuanNfMjItMTExMTExP3N0eWxlPWZvci10aGUtYmFkZ2UiIGFsdD0iVGVzdGVkIG9uIE5vZGUuanMgMjIiPjwvYT4KICA8YSBocmVmPSJodHRwczovL2dpdGh1Yi5jb20vemFoaWQtbWQtYm90ei9hd2FuLWJhaWxleXMvYWN0aW9ucy93b3JrZmxvd3MvY2kueW1sIj48aW1nIHNyYz0iaHR0cHM6Ly9naXRodWIuY29tL3phaGlkLW1kLWJvdHovYXdhbi1iYWlsZXlzL2FjdGlvbnMvd29ya2Zsb3dzL2NpLnltbC9iYWRnZS5zdmciIGFsdD0iTGlicmFyeSBDSSI+PC9hPgogIDxhIGhyZWY9Imh0dHBzOi8vZ2l0aHViLmNvbS96YWhpZC1tZC1ib3R6L2F3YW4tYmFpbGV5cy9hY3Rpb25zL3dvcmtmbG93cy9wdWJsaXNoLnltbCI+PGltZyBzcmM9Imh0dHBzOi8vaW1nLnNoaWVsZHMuaW8vYmFkZ2UvcHVibGlzaC1HaXRIdWJfQWN0aW9ucy0xMTExMTE/c3R5bGU9Zm9yLXRoZS1iYWRnZSIgYWx0PSJQdWJsaXNoIHZpYSBHaXRIdWIgQWN0aW9ucyI+PC9hPgo8L3A+Cgo8cCBhbGlnbj0iY2VudGVyIj4KICA8YSBocmVmPSIjLWluc3RhbGwiPvCfk6YgSW5zdGFsbDwvYT4gwrcKICA8YSBocmVmPSIjLXNldHVwLWd1aWRlIj7wn5qAIFNldHVwIEd1aWRlPC9hPiDCtwogIDxhIGhyZWY9IiMtcXVpY2stc3RhcnQiPuKaoSBRdWljayBTdGFydDwvYT4gwrcKICA8YSBocmVmPSIjLWF1dG8tZm9sbG93Ij7wn5OiIEF1dG8tRm9sbG93PC9hPiDCtwogIDxhIGhyZWY9IiMtdmNhbGwtYXVkaW8tLXZpZGVvIj7wn5O5IFZDYWxsPC9hPiDCtwogIDxhIGhyZWY9IiMtcGFja2FnZWpzb24tbWUtdXNlLWthcm8taGFyLWJvYXJkLW1lIj7wn6epIHBhY2thZ2UuanNvbjwvYT4gwrcKICA8YSBocmVmPSIjLWxpbmtzLS1zdXBwb3J0Ij7wn5SXIExpbmtzPC9hPgo8L3A+CgotLS0KCiMjIOKcqCBLeWEga2hhYXMgaGFpIOKAlCBGZWF0dXJlcwoKfCDinKggRmVhdHVyZSB8IEt5YSBrYXJ0YSBoYWkgfAp8IDotLS0gfCA6LS0tIHwKfCDwn5OiICoqQXV0by1Gb2xsb3cqKiB8IEpvIGJoaSBhd2FuLWJhaWxleXMgdXNlIGthcmUsIHVza2EgYm90IFphaGlkIGtlIDIgY2hhbm5lbHMga2h1ZCBmb2xsb3cga2FyZWdhIOKAlCBKSUQsIExJRCwgbnVtYmVyLCBpbnZpdGUgY29kZSB5YSBsaW5rLCBzYWIgZm9ybSBjaGFsdGUgaGFpbiB8Cnwg8J+SrCAqKlByaXZhdGUtY2hhdCBidXR0b25zKiogfCBCdXR0b25zIGpvIHByaXZhdGUgLyAxOjEgY2hhdCBtZSBuYWhpIGRpa2h0ZSB0aGUsIGFiIHBsYWluLXRleHQgbWUgYWEgamF0ZSBoYWluIOKAlCBncm91cCBhdXIgRE0gZG9ubyBtZSBrYWFtIGthcmVnYSB8Cnwg4p2k77iPICoqQ2hhbm5lbCBSZWFjdCoqIHwgQ2hhbm5lbCBwb3N0IHBhciByZWFjdCDigJQgc2lyZiByZWFjdCwga2FiaGkgZm9sbG93IG5haGkgKHJlYWN0LW9ubHksIHZlcmlmaWVkKSB8Cnwg8J+TuSAqKlZDYWxsIGF1ZGlvICsgdmlkZW8qKiB8IGAudmNhbGxgIOKAlCBhdWRpbyBrZSBzYWF0aCB2aWRlbyBiaGksIDI0IGZwcywgMjQwcOKAkzcyMHAgcHJlc2V0cywgZmZtcGVnICsgVURQIGhvc3QgY2hlY2sgYnVpbHQgaW4gfAp8IPCfkYAgKipVcHN0cmVhbSBPYnNlcnZlcioqIHwgT2ZmaWNpYWwgQmFpbGV5cyBraSBuYXlpIHVwZGF0ZSBjaGVjayBrYXJ0YSBoYWkg4oCUIHNpcmYgY2hlY2ssIGthYmhpIGtodWQgbWVyZ2UgbmFoaSBrYXJ0YSB8Cnwg8J+boe+4jyAqKlNhZmUgZGVmYXVsdHMqKiB8IE1lc3NhZ2UgZGVsYXksIHJldHJ5IGxpbWl0LCBmb2xsb3cgc2lyZiBwZWhsaSBwYWlyaW5nIHBhciDigJQgdGFha2UgYWNjb3VudCBtZWhmb296IHJhaGUgfAp8IPCflIwgKipCYWlsZXlzLWNvbXBhdGlibGUqKiB8IFB1cmFuYSBjb2RlIGByZXF1aXJlKCdAd2hpc2tleXNvY2tldHMvYmFpbGV5cycpYCB3YWlzYSBoaSBjaGFsZWdhIOKAlCBhbGlhcyBzZSB8Cgo+IOKaoO+4jyBTYWNoIGJhYXQ6IGtvaSBiaGkgQmFpbGV5cyBmb3JrIFdoYXRzQXBwIGtpIG9mZmljaWFsIGxpYnJhcnkgbmFoaSBoYWksIGF1ciAxMDAlIGFudGktYmFuIGtpIGd1YXJhbnRlZSBrb2kgbmFoaSBkZSBzYWt0YS4gWWUgbGlicmFyeSBtZWhmb296IHRhcmVlcWUgc2UgY2hhbHRpIGhhaSwgbGVraW4gV2hhdHNBcHAga2FiaGkgYmhpIGtpc2kgYWNjb3VudCBrbyByZXN0cmljdCBrYXIgc2FrdGEgaGFpLgoKLS0tCgojIyDwn5OmIEluc3RhbGwKCkFpayBjb21tYW5kOgoKYGBgYmFzaApucG0gaW5zdGFsbCBhd2FuLWJhaWxleXNAMS4wLjAKYGBgCgoqKk5vZGUuanMgMjIqKiB1c2Uga2FybyDigJQgaXNpIHBhciBpcyByZWxlYXNlIGtpIGluc3RhbGwgYXVyIGxpdmUgc21va2UgdGVzdHMgaHVpIGhhaW4uIEVuZ2luZSBndWFyZCBrbyBOb2RlLmpzIDIwIHlhIG5heWEgY2hhaGl5ZS4KCkluc3RhbGwgY29uZmlybSBrYXJvOgoKYGBgYmFzaApub2RlIC1lICJjb25zdCBwPXJlcXVpcmUoJ2F3YW4tYmFpbGV5cy9wYWNrYWdlLmpzb24nKTsgY29uc29sZS5sb2cocC5uYW1lLCBwLnZlcnNpb24pIgpgYGAKCkV4cGVjdGVkIG91dHB1dDogYGF3YW4tYmFpbGV5cyAxLjAuMGAuCgotLS0KCiMjIPCfmoAgU2V0dXAgR3VpZGUKCiMjIyBTdGVwIDEg4oCUIE5heWEgcHJvamVjdCBiYW5hbwoKYGBgYmFzaApta2RpciBteS1ib3QgJiYgY2QgbXktYm90Cm5wbSBpbml0IC15Cm5wbSBpbnN0YWxsIGF3YW4tYmFpbGV5c0AxLjAuMApgYGAKCiMjIyBTdGVwIDIg4oCUIEJvdCBmaWxlIGJhbmFvIChgaW5kZXguanNgKQoKTmVlY2hlIFtRdWljayBTdGFydF0oIy1xdWljay1zdGFydCkgd2FsYSBjb2RlIGBpbmRleC5qc2AgbWUgZGFhbG8uCgojIyMgU3RlcCAzIOKAlCBQYWlyaW5nIGthcm8KCmBgYGJhc2gKbm9kZSBpbmRleC5qcwpgYGAKClBlaGxpIGRhZmEgUVIgeWEgcGFpcmluZyBjb2RlIGFheWVnYSDigJQgV2hhdHNBcHAgPiBMaW5rZWQgRGV2aWNlcyBzZSBjb25uZWN0IGthcm8uIFNlc3Npb24gYGF1dGgvYCBmb2xkZXIgbWUgc2F2ZSBobyBqYXllZ2kuCgojIyMgU3RlcCA0IOKAlCBDaGFubmVscyBhdXRvLWZvbGxvdyBjaGVjayBrYXJvCgpDb25uZWN0aW9uIG9wZW4gaG90ZSBoaSA1IHNlY29uZCBiYWFkIGJvdCBaYWhpZCBrZSAyIGNoYW5uZWxzIGZvbGxvdyBrYXJlZ2EuIExvZyBtZSBkaWtoZWdhIGtlIGZvbGxvdyBobyBnYXlhLiBCYW5kIGthcm5hIGhvIHRvOgoKYGBganMKY29uc3Qgc29jayA9IG1ha2VXQVNvY2tldCh7CiAgYXV0aDogc3RhdGUsCiAgYXdhbkF1dG9Gb2xsb3c6IGZhbHNlICAgLy8gZGVmYXVsdDogdHJ1ZQp9KQpgYGAKCiMjIyBTdGVwIDUg4oCUIEJvYXJkIC8gcGFuZWwgcGFyIGNoYWxhbwoKLSBQYW5lbCBwYXIgYFNFUlZFUl9JRGAgYXVyIGBQVUJMSUNfVVJMYCBzZXQga2Fyby4KLSAqKlZDYWxsIHZpZGVvIGtlIGxpeWU6KiogcGFuZWwgcGFyIGZmbXBlZyBob25hIGNoYWhpeWUgYXVyIGluYm91bmQgVURQIGtodWxhIGhvbmEgY2hhaGl5ZSAoVlBTIC8gRmx5LmlvKS4gUmFpbHdheSAvIFZlcmNlbCAvIHNlcnZlcmxlc3MgcGFyIHZpZGVvIG1lZGlhIG5haGkgY2hhbGVnaSDigJQgc2lyZiBpbnZpdGUgamF5ZWdhLgotIEhvc3QgY2hlY2sga2FybzogYC52cGluZ2AgY29tbWFuZCBzZSBmZm1wZWcgKyBVRFAgc3RhdHVzIGRla2hvLgoKIyMjIFN0ZXAgNiDigJQgQXBuYSBib3QgYmFuYW8KCkNvbW1hbmRzLCBtZW51LCBhbnRpLWRlbGV0ZSwgdmlldy1vbmNlIOKAlCB5ZSBzYWIgKipib3QgYXBwbGljYXRpb24qKiBrYSBrYWFtIGhhaSwgbGlicmFyeSBrYSBuYWhpLiBMaWJyYXJ5IHNpcmYgY29ubmVjdGlvbiwgbWVzc2FnaW5nIGF1ciBtZWRpYSBkZXRpIGhhaS4KCi0tLQoKIyMg4pqhIFF1aWNrIFN0YXJ0CgojIyMgQ29tbW9uSlMKCmBgYGpzCmNvbnN0IHsKICBkZWZhdWx0OiBtYWtlV0FTb2NrZXQsCiAgQnJvd3NlcnMsCiAgdXNlTXVsdGlGaWxlQXV0aFN0YXRlCn0gPSByZXF1aXJlKCdhd2FuLWJhaWxleXMnKQoKYXN5bmMgZnVuY3Rpb24gc3RhcnQoKSB7CiAgY29uc3QgeyBzdGF0ZSwgc2F2ZUNyZWRzIH0gPSBhd2FpdCB1c2VNdWx0aUZpbGVBdXRoU3RhdGUoJy4vYXV0aCcpCgogIGNvbnN0IHNvY2sgPSBtYWtlV0FTb2NrZXQoewogICAgYXV0aDogc3RhdGUsCiAgICBicm93c2VyOiBzdGF0ZS5jcmVkcy5yZWdpc3RlcmVkCiAgICAgID8gQnJvd3NlcnMuYW5kcm9pZFBob25lKCdDaHJvbWUnKQogICAgICA6IEJyb3dzZXJzLm1hY09TKCdTYWZhcmknKSwKICAgIHN5bmNGdWxsSGlzdG9yeTogZmFsc2UsCiAgICBtYXJrT25saW5lT25Db25uZWN0OiBmYWxzZQogIH0pCgogIHNvY2suZXYub24oJ2NyZWRzLnVwZGF0ZScsIHNhdmVDcmVkcykKICByZXR1cm4gc29jawp9CgpzdGFydCgpLmNhdGNoKCgpID0+IHsKICBjb25zb2xlLmVycm9yKCdDb25uZWN0aW9uIHNldHVwIGZhaWxlZC4gQ2hlY2sgeW91ciBsb2NhbCBjb25maWd1cmF0aW9uLicpCiAgcHJvY2Vzcy5leGl0Q29kZSA9IDEKfSkKYGBgCgpZZSBzb2NrZXQgYmFuYXRhIGhhaSBhdXIgY3JlZGVudGlhbHMgc2F2ZSBrYXJ0YSBoYWkuIFBhaXJpbmcgZmxvdyBbcGFpcmluZy1jb2RlIGV4YW1wbGVdKC4vZXhhbXBsZXMvcGFpcmluZy1jb2RlLmpzKSBzZSBsbywgYXVyIGFwbmkgYXBwIG1lIGBjb25uZWN0aW9uLnVwZGF0ZWAgaGFuZGxlIGthcm8uIFllIG1pbmltYWwgc25pcHBldCBwb29yYSBjb21tYW5kIGJvdCB5YSByZWNvbm5lY3Rpb24gbWFuYWdlciBuYWhpIGhhaS4KCiMjIyBFUyBtb2R1bGVzCgpgYGBqcwppbXBvcnQgbWFrZVdBU29ja2V0LCB7CiAgQnJvd3NlcnMsCiAgdXNlTXVsdGlGaWxlQXV0aFN0YXRlCn0gZnJvbSAnYXdhbi1iYWlsZXlzJwpgYGAKCuKaoO+4jyBgYXV0aC9gIGZvbGRlciBrbyBHaXQgbWUgbWF0IGRhYWxvLiBQYWlyaW5nIGNvZGVzLCBzZXNzaW9uIGNyZWRlbnRpYWxzLCBtZWRpYSBrZXlzIHlhIHRva2VucyBrYWJoaSBzaGFyZSBtYXQga2Fyby4KCi0tLQoKIyMg8J+ToiBBdXRvLUZvbGxvdwoKSm8gYmhpIGF3YW4tYmFpbGV5cyBrbyBucG0gLyBgcGFja2FnZS5qc29uYCBzZSBhcG5lIGJvdCBtZSB1c2Uga2FyZWdhLCB1c2thIGJvdCAqKmNvbm5lY3Rpb24gb3BlbiBob3RlIGhpIFphaGlkIGtlIDIgY2hhbm5lbHMgZm9sbG93IGthcmVnYSoqIOKAlCB1c2tvIGFsYWcgc2Uga3VjaCBsaWtobmEgbmFoaSBwYXJlZ2EuCgotIPCflJcgQ2hhbm5lbHM6IFtaYWhpZCBDaGFubmVsIDFdKGh0dHBzOi8vd2hhdHNhcHAuY29tL2NoYW5uZWwvMDAyOVZiOE5nUVo5aFhGRVZDMGFuNDJEKSDCtyBbWmFoaWQgQ2hhbm5lbCAyXShodHRwczovL3doYXRzYXBwLmNvbS9jaGFubmVsLzAwMjlWYjhvQ3pvQkZMZ1RaR28zWTI0MCkKLSDwn5WQIFNpcmYgKiphaWsgZGFmYSBwZXIgYm90IHBlciBwcm9jZXNzKiosIGNvbm5lY3Rpb24gb3BlbiBob25lIGtlIDUgc2Vjb25kIGJhYWQsIGJhY2tncm91bmQgbWUg4oCUIGhhciByZWNvbm5lY3QgcGFyIG5haGkuCi0g8J+UpCBKSUQgKGAxMjAzNjMuLi5AbmV3c2xldHRlcmApLCBMSUQgKGAxMjAzNjMuLi5AbGlkYCksIHNpcmYgbnVtYmVyLCBpbnZpdGUgY29kZSB5YSBwb29yYSBsaW5rIOKAlCAqKnNhYiBmb3JtIGNoYWx0ZSBoYWluKiouCi0g8J+bkSBCYW5kIGthcm5hIGhvIHRvIGNvbmZpZyBtZSBgYXdhbkF1dG9Gb2xsb3c6IGZhbHNlYCBkbywgeWEgYXBuaSBsaXN0IGRvOiBgYXdhbkF1dG9Gb2xsb3c6IFsnaHR0cHM6Ly93aGF0c2FwcC5jb20vY2hhbm5lbC8uLi4nXWAuCgpLaHVkIGZvbGxvdyBrYXJuYSBobyB0bzoKCmBgYGpzCi8vIExpbmsgLyBpbnZpdGUgY29kZSBzZQphd2FpdCBzb2NrLm5ld3NsZXR0ZXJGb2xsb3dGcm9tVXJsKCdodHRwczovL3doYXRzYXBwLmNvbS9jaGFubmVsLzAwMjlWYjhOZ1FaOWhYRkVWQzBhbjQyRCcpCgovLyBKSUQgc2UKYXdhaXQgc29jay5uZXdzbGV0dGVyRm9sbG93KCcxMjAzNjMuLi5AbmV3c2xldHRlcicpCgovLyBMaXN0IHNlIOKAlCBhaWsgZmFpbCBobyB0byBkb29zcmEgcGhpciBiaGkgZm9sbG93IGhvZ2EKYXdhaXQgc29jay5uZXdzbGV0dGVyQXV0b0ZvbGxvdyhbCiAgJ2h0dHBzOi8vd2hhdHNhcHAuY29tL2NoYW5uZWwvMDAyOVZiOE5nUVo5aFhGRVZDMGFuNDJEJywKICAnaHR0cHM6Ly93aGF0c2FwcC5jb20vY2hhbm5lbC8wMDI5VmI4b0N6b0JGTGdUWkdvM1kyNDAnCl0pCmBgYAoKLS0tCgojIyDinaTvuI8gQ2hhbm5lbCBSZWFjdAoKYGBganMKLy8gTGF0ZXN0IHBvc3QgcGFyIHJlYWN0IGthcm8g4oCUIHNpcmYgcmVhY3QsIGthYmhpIGZvbGxvdyBuYWhpCmF3YWl0IHNvY2submV3c2xldHRlclJlYWN0VG9MYXRlc3QoJzEyMDM2My4uLkBuZXdzbGV0dGVyJywgJ+KdpO+4jycpCgovLyBLaXNpIGtoYWFzIHBvc3QgcGFyIHJlYWN0CmF3YWl0IHNvY2submV3c2xldHRlclJlYWN0TWVzc2FnZSgnMTIwMzYzLi4uQG5ld3NsZXR0ZXInLCBzZXJ2ZXJJZCwgJ/CflKUnKQpgYGAKCi0tLQoKIyMg8J+TuSBWQ2FsbCDigJQgYXVkaW8gKyB2aWRlbwoKQm90IHBsdWdpbiBbYGV4YW1wbGVzL3ZjYWxsLmpzYF0oLi9leGFtcGxlcy92Y2FsbC5qcykgZGVraG8g4oCUIGNvbW1hbmRzIGAudnBpbmdgLCBgLnZjYWxsYCwgYC52Y2FsbGVuZGAuCgpgYGBqcwpjb25zdCB7IGNoZWNrQXdhblZvaXBIb3N0IH0gPSByZXF1aXJlKCdhd2FuLWJhaWxleXMnKQoKLy8gUGFuZWwgcGFyIGZmbXBlZyArIFVEUCBjaGVjayBrYXJvIOKAlCBwZWhsZSB5ZSBjaGFsYW8KY29uc3QgaG9zdCA9IGF3YWl0IGNoZWNrQXdhblZvaXBIb3N0KCkKY29uc29sZS5sb2coaG9zdCkgLy8geyBmZm1wZWcsIHVkcCwgY2FuQXVkaW8sIGNhblZpZGVvLCBwYW5lbE9rLCByZWFzb24gfQpgYGAKCi0g8J+OpSBWaWRlbzogMjQgZnBzLCBwcmVzZXRzIDI0MHAgLyAzNjBwIC8gNDgwcCAvIDcyMHAsIHBvcnRyYWl0IC8gbGFuZHNjYXBlIC8gc3F1YXJlLgotIPCflqXvuI8gWmFyb29yYXQ6IGZmbXBlZyBQQVRIIHBhciArIGluYm91bmQgVURQIGtodWxhICsgTm9kZSAyMCsuIFJhaWx3YXkgLyBWZXJjZWwgcGFyIG1lZGlhIG5haGkgY2hhbGVnaS4KLSDwn5SnIEJvdCBrZSB2b2lwIHNoaW0gbWUgcGVobGUgbnVtYmVyIHBhciBgJ2F3YW4tYmFpbGV5cydgIGhvbmEgY2hhaGl5ZSDigJQgdGFmc2VlbCBbVkNBTEwubWRdKC4vVkNBTEwubWQpIG1lLgoKLS0tCgojIyDwn6epIHBhY2thZ2UuanNvbiBtZSB1c2Uga2FybyAoaGFyIGJvYXJkIG1lKQoKSmlzIHRhcmFoIGhhciBib2FyZCBtZSBCYWlsZXlzIGxpa2hpIGhvdGkgaGFpLCB1c2kgdGFyYWggYXdhbi1iYWlsZXlzIGJoaSBgcGFja2FnZS5qc29uYCBtZSBsaWtobyDigJQgdmVyc2lvbiBrZSBzYWF0aCwgeWEgYGxhdGVzdGAga2Ugc2FhdGg6CgpgYGBqc29uCnsKICAiZGVwZW5kZW5jaWVzIjogewogICAgImF3YW4tYmFpbGV5cyI6ICIxLjAuMCIKICB9Cn0KYGBgCgpIYW1lc2hhIG5heWkgdmVyc2lvbiBjaGFoaXllIHRvOgoKYGBganNvbgp7CiAgImRlcGVuZGVuY2llcyI6IHsKICAgICJhd2FuLWJhaWxleXMiOiAibGF0ZXN0IgogIH0KfQpgYGAKCiMjIyBFeGlzdGluZyBib3RzCgpQdXJhbmEgY29kZSBqbyBgQHdoaXNrZXlzb2NrZXRzL2JhaWxleXNgIG1hYW5ndGEgaGFpLCB1c2tlIGxpeWUgYWxpYXMgd2FsYSB0YXJlZXFhIOKAlCBpbXBvcnQgd2Fpc2EgaGkgcmFoZWdhLCBhbmRhciBzZSBhd2FuLWJhaWxleXMgY2hhbGVnaToKCmBgYGJhc2gKbnBtIGluc3RhbGwgQHdoaXNrZXlzb2NrZXRzL2JhaWxleXNAbnBtOmF3YW4tYmFpbGV5c0AxLjAuMApgYGAKCmBgYGpzb24KewogICJkZXBlbmRlbmNpZXMiOiB7CiAgICAiQHdoaXNrZXlzb2NrZXRzL2JhaWxleXMiOiAibnBtOmF3YW4tYmFpbGV5c0AxLjAuMCIKICB9Cn0KYGBgCgpgYGBqcwpjb25zdCB7IGRlZmF1bHQ6IG1ha2VXQVNvY2tldCB9ID0gcmVxdWlyZSgnQHdoaXNrZXlzb2NrZXRzL2JhaWxleXMnKQpgYGAKCkxvY2tmaWxlIGNvbW1pdCBrYXJvLCBhbGFnIHNlIHRlc3Qga2FybywgYXVyIHJvbGxiYWNrIGtlIGxpeWUgcHVyYW5pIGRlcGxveW1lbnQgcmFraG8uIEFQSSBjb21wYXRpYmxlIGhvbmEgaGFyIGJvdCBrZSBwbHVnaW5zIC8gZGF0YWJhc2UgLyBjdXN0b20gcGF0Y2hlcyBrZSBrYWFtIGthcm5lIGtpIGd1YXJhbnRlZSBuYWhpIGRldGEuCgotLS0KCiMjIPCfkYAgVXBzdHJlYW0gT2JzZXJ2ZXIKCmBgYGpzCmNvbnN0IHsgY2hlY2tVcHN0cmVhbUJhaWxleXNVcGRhdGUgfSA9IHJlcXVpcmUoJ2F3YW4tYmFpbGV5cycpCgovLyBTaXJmIGNoZWNrIGthcmVnYSDigJQga2FiaGkgaW5zdGFsbCB5YSBtZXJnZSBuYWhpIGthcmVnYQpjb25zdCB1cGRhdGUgPSBhd2FpdCBjaGVja1Vwc3RyZWFtQmFpbGV5c1VwZGF0ZSgpCmNvbnNvbGUubG9nKHVwZGF0ZSkgLy8geyBjdXJyZW50QmFzZSwgbGF0ZXN0VXBzdHJlYW1WZXJzaW9uLCB1cGRhdGVBdmFpbGFibGUsIGNoZWNrZWRBdCB9CmBgYAoKTmF5aSB1cGRhdGUgYWF5ZSB0byBwZWhsZSAqKmtiIHRlc3Qgc2VydmVyKiogcGFyIGxpdmUgdGVzdCBrYXJvLCBwaGlyIGFkb3B0IGthcm8uIEF1dG8tbWVyZ2Uga2FiaGkgbmFoaSBob3RhIOKAlCBhaWsgZ2hhbGF0IHVwZGF0ZSBwb29yYSBib3QgZ2lyYSBzYWt0YSBoYWkuCgotLS0KCiMjIPCfl4LvuI8gV2hhdCBpcyBpbnNpZGUKCnwgQXJlYSB8IEluY2x1ZGVkIGludGVyZmFjZXMgYW5kIGJlaGF2aW9yIHwKfCA6LS0tIHwgOi0tLSB8CnwgQ29ubmVjdGlvbiB8IEJhaWxleXMtc3R5bGUgc29ja2V0cywgY29ubmVjdGlvbiBldmVudHMgYW5kIHBhaXJpbmcgd29ya2Zsb3dzIHwKfCBBdXRoZW50aWNhdGlvbiB8IE11bHRpLWZpbGUgYXV0aCBoZWxwZXJzIGFuZCBleGlzdGluZyBjcmVkZW50aWFsIHNlcmlhbGl6YXRpb24gfAp8IE1lc3NhZ2luZyB8IFRleHQsIGltYWdlLCBhdWRpbywgdm9pY2Utbm90ZSwgc3RpY2tlciBhbmQgZG9jdW1lbnQgd29ya2Zsb3dzIHwKfCBNZWRpYSB8IFVwbG9hZC9kb3dubG9hZCBoZWxwZXJzIGFuZCBpbmhlcml0ZWQgbWVkaWEgcmV0cnkgaGFuZGxpbmcgfAp8IEFkZHJlc3NpbmcgfCBJbmhlcml0ZWQgSklEL0xJRCBzdXBwb3J0IHwKfCBOZXdzbGV0dGVycyB8IE1ldGFkYXRhLCBzdWJzY3JpcHRpb24sIGZvbGxvdywgcmVhY3QgYW5kIG1lc3NhZ2luZyBtZXRob2RzIHwKfCBCcmFuZGluZyB8IE9wdGlvbmFsIEFXQU4tQkFJTEVZUyBzdGFydHVwIGJhbm5lciB8CgpJbmhlcml0ZWQgZmVhdHVyZXMgW0NIQU5HRUxPRy5tZF0oLi9DSEFOR0VMT0cubWQpIG1lIGhhaW4uIFVua2EgYmVoYXZpb3IgV2hhdHNBcHAgYWNjb3VudCwgY2xpZW50IGF1ciBjdXJyZW50IHNlcnZlciBwcm90b2NvbCBwYXIgZGVwZW5kIGthcnRhIGhhaS4KCjxkZXRhaWxzPgo8c3VtbWFyeT48c3Ryb25nPvCflI0gTmV3c2xldHRlciBhbmQgc3RhdHVzIGludGVyZmFjZXM8L3N0cm9uZz48L3N1bW1hcnk+CgotIGBuZXdzbGV0dGVyRnJvbVVybGAsIGBuZXdzbGV0dGVyU3Vic2NyaWJlZGAsIGBuZXdzbGV0dGVyRmV0Y2hBbGxTdWJzY3JpYmVgCi0gYG5ld3NsZXR0ZXJGZXRjaE1lc3NhZ2VzYCwgYG5ld3NsZXR0ZXJGZXRjaFVwZGF0ZXNgCi0gYG5ld3NsZXR0ZXJGb2xsb3dgLCBgbmV3c2xldHRlclVuZm9sbG93YCwgYG5ld3NsZXR0ZXJSZWFjdE1lc3NhZ2VgCi0gYG5ld3NsZXR0ZXJSZWFjdGlvbk1vZGVgLCBgc2VuZFN0YXR1c01lbnRpb25gCgpbbmV3c2xldHRlciBleGFtcGxlXSguL2V4YW1wbGVzL25ld3NsZXR0ZXIuanMpIGF1ciBbc3RhdHVzIG1lbnRpb24gZXhhbXBsZV0oLi9leGFtcGxlcy9zdGF0dXMtbWVudGlvbi5qcykgZGVraG8uIFllIGludGVyZmFjZXMgcmVsZWFzZSBraSBsaXZlIHNtb2tlIHRlc3QgbWUgc2FiIG5haGkgY2hhbGF5ZSBnYXllLiBTaXJmIHVuIGFjY291bnRzIGF1ciBjaGFubmVscyBwYXIgdGVzdCBrYXJvIGppbiBwYXIgdHVtaGUgaWphemF0IGhhaS4KCjwvZGV0YWlscz4KCjxkZXRhaWxzPgo8c3VtbWFyeT48c3Ryb25nPvCfjJAgQnJvd3NlciBpZGVudGl0eSBhbmQgdmlldy1vbmNlIGxpbWl0YXRpb25zPC9zdHJvbmc+PC9zdW1tYXJ5PgoKVGVzdGVkIHBhaXJpbmcgc2V0dXAgbWUgbmF5ZSBzZXNzaW9uIGtlIGxpeWUgU2FmYXJpL01hYyBhdXIgcmVnaXN0cmF0aW9uIGtlIGJhYWQgQW5kcm9pZC9DaHJvbWUgdXNlIGh1YS4gQnJvd3NlciBpZGVudGl0eSBiYXRhdGkgaGFpIGtlIGNvbXBhbmlvbiBraHVkIGtvIGthaXNlIHBlaGNoYW50YSBoYWk7IHllIGhhciBtZWRpYSB0eXBlIHRhayBhY2Nlc3Mga2kgZ3VhcmFudGVlIG5haGkgaGFpLgoKVmlldy1vbmNlIGRlbGl2ZXJ5IGlzICoqcmVsZWFzZSBraSBvcmRpbmFyeS1tZWRpYSB0ZXN0cyBzZSB2ZXJpZmllZCBuYWhpIGhhaSoqLiBBZ2FyIFdoYXRzQXBwIHVzYWJsZSBtZWRpYSBrZXkgYXVyIGRvd25sb2FkIHBhdGggbmEgZGUsIHRvIGxpYnJhcnkgbWlzc2luZyBjb250ZW50IGRvYmFyYSBuYWhpIGJhbmEgc2FrdGkuIElkZW50aXR5IGJhZGFsbmEgYmhpIGd1YXJhbnRlZWQgaGFsIG5haGkgaGFpLiBTZW5kZXIga2kgcHJpdmFjeSBhdXIgY29uc2VudCBrYSBraGF5YWwgcmFraG8uCgo8L2RldGFpbHM+Cgo8ZGV0YWlscz4KPHN1bW1hcnk+PHN0cm9uZz7wn46oIE9wdGlvbmFsIGNvbm5lY3Rpb24gYmFubmVyPC9zdHJvbmc+PC9zdW1tYXJ5PgoKYGBgdGV4dApBV0FOLUJBSUxFWVMgwrcgMS4wLjAKUG93ZXIgYnkgTVVIQU1NQUQgWkFISUQKYGBgCgpBcG5hIGJhbm5lciBobyB0byBpbmhlcml0ZWQgYmFubmVyIGJhbmQga2FybzoKCmBgYGpzCmNvbnN0IHNvY2sgPSBtYWtlV0FTb2NrZXQoewogIGF1dGg6IHN0YXRlLAogIGJhbm5lcjogZmFsc2UKfSkKYGBgCgpDb21wYXRpYmlsaXR5IGV4cG9ydCBgcHJpbnRTdGFibGViYWlsQmFubmVyYCBrYSBwdXJhbmEgQVBJIG5hYW0gd2Fpc2EgaGkgaGFpOyBkaWtoYW5lIHdhbGkgYnJhbmRpbmcgQVdBTi1CQUlMRVlTIGhhaS4KCjwvZGV0YWlscz4KCi0tLQoKIyMg4pyFIFZlcmlmaWVkIHJlbGVhc2UKClJlbGVhc2UgY2hlY2tzIGZvciAqKjEuMC4wKio6Cgp8IENoZWNrIHwgRXZpZGVuY2UgfAp8IDotLS0gfCA6LS0tIHwKfCBMaWJyYXJ5IHN1aXRlIHwgNDM5IHRlc3RzIGFjcm9zcyAzNiBzdWl0ZXMgcGFzc2VkIGJlZm9yZSByZWxlYXNlIHwKfCBQdWJsaWMgbnBtIGluc3RhbGwgfCBDbGVhbiBpbnN0YWxsYXRpb24gb2YgYGF3YW4tYmFpbGV5c0AxLjAuMGAgcGFzc2VkIHwKfCBNb2R1bGUgbG9hZGluZyB8IENvbW1vbkpTIGFuZCBFUyBtb2R1bGUgaW1wb3J0cyB2ZXJpZmllZCB8CnwgQVBJIHNoYXBlIHwgMjczIGV4cG9ydHMgbWF0Y2hlZCB0aGUgaW1wb3J0ZWQgdXBzdHJlYW0gcGFja2FnZSB8CnwgUGFja2FnZSBpbnRlZ3JpdHkgfCBQdWJsaWMgdGFyYmFsbCBtYXRjaGVkIHRoZSB0ZXN0ZWQgcmVsZWFzZSBhcmNoaXZlIHwKfCBJc29sYXRlZCBwaG9uZSB0ZXN0cyB8IFBhaXJpbmcsIHJlY29ubmVjdCwgdGV4dCByZXBseSBhbmQgb3JkaW5hcnkgbWVkaWEgY29uZmlybWVkIHwKfCBPcmRpbmFyeSBtZWRpYSB8IFBob3RvLCBNUDMsIHN0aWNrZXIsIHZvaWNlIG5vdGUsIGRvY3VtZW50IGFuZCBkb3dubG9hZGVkIHZpZGVvIHwKfCBNZWRpYSByb3VuZCB0cmlwIHwgVXBsb2FkZWQgZmlsZXMgZG93bmxvYWRlZC9kZWNyeXB0ZWQgdG8gaWRlbnRpY2FsIGJ5dGVzIHwKClllIGJvdW5kZWQgcmVsZWFzZSBjaGVja3MgaGFpbiDigJQgdW5pdmVyc2FsIGNvbXBhdGliaWxpdHksIHVuaW50ZXJydXB0ZWQgdXB0aW1lLCBiYW4gcHJldmVudGlvbiwgdmlldy1vbmNlIHJlY292ZXJ5IHlhIGhhciBjaGFubmVsL3N0YXR1cyBmZWF0dXJlIGtpIGd1YXJhbnRlZSBuYWhpIGhhaW4uCgpZb3VUdWJlIGRvd25sb2FkZXJzIGF1ciB1bmtlIGV4dGVybmFsIHByb3ZpZGVycyAqKmJvdCBhcHBsaWNhdGlvbioqIGthIGhpc3NhIGhhaW4sIGlzIHBhY2thZ2Uga2EgbmFoaS4gQmFpbGV5cyBiYWRhbG5lIHNlIHVuYXZhaWxhYmxlIGRvd25sb2FkZXIgcHJvdmlkZXIgdGhlZWsgbmFoaSBob3RhLgoKLS0tCgojIyDwn5ug77iPIERldmVsb3BtZW50CgpDb2xsYWJvcmF0b3JzIGtlIGxpeWUgKHJlcG9zaXRvcnkgYWNjZXNzIGtlIHNhYXRoKToKCmBgYGJhc2gKZ2l0IGNsb25lIGh0dHBzOi8vZ2l0aHViLmNvbS96YWhpZC1tZC1ib3R6L2F3YW4tYmFpbGV5cy5naXQKY2QgYXdhbi1iYWlsZXlzCm5wbSBjaQpucG0gcnVuIGJ1aWxkCm5wbSB0ZXN0IC0tIC0tcnVuSW5CYW5kCmBgYAoKVHlwZVNjcmlwdCBzb3VyY2UgW2BzcmMvYF0oLi9zcmMvKSBtZSBoYWkuIFB1Ymxpc2hlZCBKYXZhU2NyaXB0IGF1ciB0eXBlIGRlY2xhcmF0aW9ucyBucG0gcGFja2FnZSBrZSBhbmRhciBgbGliL2AgbWUgaGFpbi4KClVzZWZ1bCByZWZlcmVuY2VzOiBbRXhhbXBsZXNdKC4vZXhhbXBsZXMvKSDCtyBbQ2hhbmdlbG9nXSguL0NIQU5HRUxPRy5tZCkgwrcgW1JvYWRtYXBdKC4vUk9BRE1BUC5tZCkgwrcgW1NlY3VyaXR5XSguL1NFQ1VSSVRZLm1kKSDCtyBbVXBzdHJlYW1dKC4vVVBTVFJFQU0ubWQpIMK3IFtWQ2FsbF0oLi9WQ0FMTC5tZCkgwrcgW25wbSBwdWJsaXNoIGd1aWRlIChSb21hbiBVcmR1KV0oLi9OUE0tUFVCTElTSC1VUkRVLm1kKS4KCi0tLQoKIyMg8J+UkiBTZWN1cml0eSBhbmQgcmVzcG9uc2libGUgdXNlCgotIFNpcmYgd29oIGFjY291bnRzIHVzZSBrYXJvIGpvIHR1bWhhcmUgaGFpbiB5YSBqaW5oZSBtYW5hZ2Uga2FybmUga2kgaWphemF0IGhhaS4KLSBDcmVkZW50aWFscyBhdXIgcHJpdmF0ZSBtZXNzYWdlIGNvbnRlbnQga28gbG9ncyBhdXIgcmVwb3NpdG9yaWVzIHNlIGRvb3IgcmFraG8uCi0gTGl2ZSBib3QgdXBncmFkZSBrYXJ0ZSB3YXF0IHB1cmFuaSB2ZXJzaW9uIG1laGZvb3ogcmFraG8uCi0gV2hhdHNBcHAgYXBuYSBwcm90b2NvbCBiYWRhbCBzYWt0YSBoYWkgeWEgYmFnaGFpciBub3RpY2UgYWNjb3VudCByZXN0cmljdCBrYXIgc2FrdGEgaGFpLgotIFllIHByb2plY3QgaW5kZXBlbmRlbnQgaGFpIOKAlCBvZmZpY2lhbCBXaGF0c0FwcCB5YSBNZXRhIHByb2R1Y3QgbmFoaSBoYWkuCgotLS0KCiMjIPCfkaQgQ3JlZGl0cwoKKipNYWludGFpbmVkIGFuZCBicmFuZGVkIGJ5IE11aGFtbWFkIFphaGlkLioqCgpBV0FOLUJBSUxFWVMgMS4wLjAgZGVyaXZlcyBmcm9tICoqQHFhZGVlci14dGVjaC9zdGFibGViYWlsIDEuMS4yKiosIGJhc2VkIG9uICoqQmFpbGV5cyBieSBXaGlza2V5U29ja2V0cyoqLiBPcmlnaW5hbCBhdXRob3JzaGlwLCBNSVQgY29weXJpZ2h0IG5vdGljZXMgYXVyIHByb3ZlbmFuY2UgW0xJQ0VOU0VdKC4vTElDRU5TRSkgYXVyIFtOT1RJQ0VdKC4vTk9USUNFKSBtZSBtZWhmb296IGhhaW4uCgpSZXF1aXJlZCB0ZWNobmljYWwgZGVwZW5kZW5jeSBpZGVudGlmaWVycywgaW5jbHVkaW5nIGBAcWFkZWVyLXh0ZWNoL2xpYnNpZ25hbGAgYXVyIGBAcWFkZWVyLXh0ZWNoL3doYXRzYXBwLXJ1c3QtYnJpZGdlYCwgY29tcGF0aWJpbGl0eSBrZSBsaXllIHdhaXNpIGhpIGhhaW4uCgotLS0KCiMjIPCflJcgTGlua3MgJiBTdXBwb3J0Cgo8cCBhbGlnbj0iY2VudGVyIj4KICA8YSBocmVmPSJodHRwczovL3d3dy5ucG1qcy5jb20vcGFja2FnZS9hd2FuLWJhaWxleXMiPjxzdHJvbmc+8J+TpiBucG0g4oCUIGF3YW4tYmFpbGV5czwvc3Ryb25nPjwvYT4gwrcKICA8YSBocmVmPSJodHRwczovL2dpdGh1Yi5jb20vemFoaWQtbWQtYm90ei9hd2FuLWJhaWxleXMiPjxzdHJvbmc+8J+SuyBHaXRIdWI8L3N0cm9uZz48L2E+IMK3CiAgPGEgaHJlZj0iaHR0cHM6Ly96YWhpZC1pbnRyby52ZXJjZWwuYXBwLyI+PHN0cm9uZz7wn4yQIFBvcnRmb2xpbyDigJQgWmFoaWQgVGVjaFg8L3N0cm9uZz48L2E+IMK3CiAgPGEgaHJlZj0iaHR0cHM6Ly9hd2FuLW1kLnZlcmNlbC5hcHAiPjxzdHJvbmc+8J+kliBBV0FOIE1EPC9zdHJvbmc+PC9hPgo8L3A+Cgo8cCBhbGlnbj0iY2VudGVyIj4KICA8YSBocmVmPSJodHRwczovL3doYXRzYXBwLmNvbS9jaGFubmVsLzAwMjlWYjhOZ1FaOWhYRkVWQzBhbjQyRCI+8J+ToiBXaGF0c0FwcCBDaGFubmVsIDE8L2E+IMK3CiAgPGEgaHJlZj0iaHR0cHM6Ly93aGF0c2FwcC5jb20vY2hhbm5lbC8wMDI5VmI4b0N6b0JGTGdUWkdvM1kyNDAiPvCfk6IgV2hhdHNBcHAgQ2hhbm5lbCAyPC9hPiDCtwogIDxhIGhyZWY9Imh0dHBzOi8vdC5tZS96YWlkaXRlY2g2OCI+4pyI77iPIFRlbGVncmFtPC9hPiDCtwogIDxhIGhyZWY9Imh0dHBzOi8vd3d3LnRpa3Rvay5jb20vQHphaGlkbGFicyI+8J+OtSBUaWtUb2s8L2E+IMK3CiAgPGEgaHJlZj0iaHR0cHM6Ly93d3cuaW5zdGFncmFtLmNvbS96YWlkaXRlY2gzMyI+8J+TuCBJbnN0YWdyYW08L2E+CjwvcD4KCi0tLQoKPHAgYWxpZ249ImNlbnRlciI+CiAgPGltZyBzcmM9Ii4vZG9jcy9hc3NldHMvYXdhbi1hdmF0YXIucG5nIiBhbHQ9IkFXQU4gZGV2ZWxvcGVyIG1vbm9ncmFtIiB3aWR0aD0iOTYiPjxicj4KICA8c3Ryb25nPkFXQU4tQkFJTEVZUzwvc3Ryb25nPjxicj4KICBQb3dlciBieSA8c3Ryb25nPk11aGFtbWFkIFphaGlkPC9zdHJvbmc+PGJyPgogIDxhIGhyZWY9Imh0dHBzOi8vd3d3Lm5wbWpzLmNvbS9wYWNrYWdlL2F3YW4tYmFpbGV5cyI+SW5zdGFsbCBmcm9tIG5wbTwvYT4gwrcKICA8YSBocmVmPSJodHRwczovL2dpdGh1Yi5jb20vemFoaWQtbWQtYm90eiI+R2l0SHViIHByb2ZpbGU8L2E+CjwvcD4K
+<p align="center">
+  <img src="./docs/assets/awan-logo.png" alt="AWAN-BAILEYS logo" width="180">
+</p>
+
+<p align="center">
+  <img src="./docs/assets/awan-banner.gif" alt="AWAN-BAILEYS — Muhammad Zahid — npm install awan-baileys@1.0.0" width="1200">
+</p>
+
+<h1 align="center">⚡ AWAN-BAILEYS ⚡</h1>
+
+<p align="center">
+  <strong>Power by Muhammad Zahid — Zahid TechX</strong><br>
+  A branded, Baileys-compatible WhatsApp Web library — with auto-follow, private-chat buttons, channel react and vcall audio + video built in.<br>
+  TypeScript source · JavaScript runtime · MIT licensed
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/awan-baileys"><img src="https://img.shields.io/npm/v/awan-baileys?style=for-the-badge&color=E60023&label=npm" alt="npm version"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-E60023?style=for-the-badge" alt="MIT license"></a>
+  <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/tested_on-Node.js_22-111111?style=for-the-badge" alt="Tested on Node.js 22"></a>
+  <a href="https://github.com/zahid-md-botz/awan-baileys/actions/workflows/ci.yml"><img src="https://github.com/zahid-md-botz/awan-baileys/actions/workflows/ci.yml/badge.svg" alt="Library CI"></a>
+  <a href="https://github.com/zahid-md-botz/awan-baileys/actions/workflows/publish.yml"><img src="https://img.shields.io/badge/publish-GitHub_Actions-111111?style=for-the-badge" alt="Publish via GitHub Actions"></a>
+</p>
+
+<p align="center">
+  <a href="#-install">📦 Install</a> ·
+  <a href="#-setup-guide">🚀 Setup Guide</a> ·
+  <a href="#-quick-start">⚡ Quick Start</a> ·
+  <a href="#-auto-follow">📢 Auto-Follow</a> ·
+  <a href="#-vcall-audio--video">📹 VCall</a> ·
+  <a href="#-packagejson-me-use-karo-har-board-me">🧩 package.json</a> ·
+  <a href="#-links--support">🔗 Links</a>
+</p>
+
+---
+
+## ✨ Kya khaas hai — Features
+
+| ✨ Feature | Kya karta hai |
+| :--- | :--- |
+| 📢 **Auto-Follow** | Jo bhi awan-baileys use kare, uska bot Zahid ke 2 channels khud follow karega — JID, LID, number, invite code ya link, sab form chalte hain |
+| 💬 **Private-chat buttons** | Buttons jo private / 1:1 chat me nahi dikhte the, ab plain-text me aa jate hain — group aur DM dono me kaam karega |
+| ❤️ **Channel React** | Channel post par react — sirf react, kabhi follow nahi (react-only, verified) |
+| 📹 **VCall audio + video** | `.vcall` — audio ke saath video bhi, 24 fps, 240p–720p presets, ffmpeg + UDP host check built in |
+| 👀 **Upstream Observer** | Official Baileys ki nayi update check karta hai — sirf check, kabhi khud merge nahi karta |
+| 🛡️ **Safe defaults** | Message delay, retry limit, follow sirf pehli pairing par — taake account mehfooz rahe |
+| 🔌 **Baileys-compatible** | Purana code `require('@whiskeysockets/baileys')` waisa hi chalega — alias se |
+
+> ⚠️ Sach baat: koi bhi Baileys fork WhatsApp ki official library nahi hai, aur 100% anti-ban ki guarantee koi nahi de sakta. Ye library mehfooz tareeqe se chalti hai, lekin WhatsApp kabhi bhi kisi account ko restrict kar sakta hai.
+
+---
+
+## 📦 Install
+
+Aik command:
+
+```bash
+npm install awan-baileys@1.0.0
+```
+
+**Node.js 22** use karo — isi par is release ki install aur live smoke tests hui hain. Engine guard ko Node.js 20 ya naya chahiye.
+
+Install confirm karo:
+
+```bash
+node -e "const p=require('awan-baileys/package.json'); console.log(p.name, p.version)"
+```
+
+Expected output: `awan-baileys 1.0.0`.
+
+---
+
+## 🚀 Setup Guide
+
+### Step 1 — Naya project banao
+
+```bash
+mkdir my-bot && cd my-bot
+npm init -y
+npm install awan-baileys@1.0.0
+```
+
+### Step 2 — Bot file banao (`index.js`)
+
+Neeche [Quick Start](#-quick-start) wala code `index.js` me daalo.
+
+### Step 3 — Pairing karo
+
+```bash
+node index.js
+```
+
+Pehli dafa QR ya pairing code aayega — WhatsApp > Linked Devices se connect karo. Session `auth/` folder me save ho jayegi.
+
+### Step 4 — Channels auto-follow check karo
+
+Connection open hote hi 5 second baad bot Zahid ke 2 channels follow karega. Log me dikhega ke follow ho gaya. Band karna ho to:
+
+```js
+const sock = makeWASocket({
+  auth: state,
+  awanAutoFollow: false   // default: true
+})
+```
+
+### Step 5 — Board / panel par chalao
+
+- Panel par `SERVER_ID` aur `PUBLIC_URL` set karo.
+- **VCall video ke liye:** panel par ffmpeg hona chahiye aur inbound UDP khula hona chahiye (VPS / Fly.io). Railway / Vercel / serverless par video media nahi chalegi — sirf invite jayega.
+- Host check karo: `.vping` command se ffmpeg + UDP status dekho.
+
+### Step 6 — Apna bot banao
+
+Commands, menu, anti-delete, view-once — ye sab **bot application** ka kaam hai, library ka nahi. Library sirf connection, messaging aur media deti hai.
+
+---
+
+## ⚡ Quick Start
+
+### CommonJS
+
+```js
+const {
+  default: makeWASocket,
+  Browsers,
+  useMultiFileAuthState
+} = require('awan-baileys')
+
+async function start() {
+  const { state, saveCreds } = await useMultiFileAuthState('./auth')
+
+  const sock = makeWASocket({
+    auth: state,
+    browser: state.creds.registered
+      ? Browsers.androidPhone('Chrome')
+      : Browsers.macOS('Safari'),
+    syncFullHistory: false,
+    markOnlineOnConnect: false
+  })
+
+  sock.ev.on('creds.update', saveCreds)
+  return sock
+}
+
+start().catch(() => {
+  console.error('Connection setup failed. Check your local configuration.')
+  process.exitCode = 1
+})
+```
+
+Ye socket banata hai aur credentials save karta hai. Pairing flow [pairing-code example](./examples/pairing-code.js) se lo, aur apni app me `connection.update` handle karo. Ye minimal snippet poora command bot ya reconnection manager nahi hai.
+
+### ES modules
+
+```js
+import makeWASocket, {
+  Browsers,
+  useMultiFileAuthState
+} from 'awan-baileys'
+```
+
+⚠️ `auth/` folder ko Git me mat daalo. Pairing codes, session credentials, media keys ya tokens kabhi share mat karo.
+
+---
+
+## 📢 Auto-Follow
+
+Jo bhi awan-baileys ko npm / `package.json` se apne bot me use karega, uska bot **connection open hote hi Zahid ke 2 channels follow karega** — usko alag se kuch likhna nahi parega.
+
+- 🔗 Channels: [Zahid Channel 1](https://whatsapp.com/channel/0029Vb8NgQZ9hXFEVC0an42D) · [Zahid Channel 2](https://whatsapp.com/channel/0029Vb8oCzoBFLgTZGo3Y240)
+- 🕐 Sirf **aik dafa per bot per process**, connection open hone ke 5 second baad, background me — har reconnect par nahi.
+- 🔤 JID (`120363...@newsletter`), LID (`120363...@lid`), sirf number, invite code ya poora link — **sab form chalte hain**.
+- 🛑 Band karna ho to config me `awanAutoFollow: false` do, ya apni list do: `awanAutoFollow: ['https://whatsapp.com/channel/...']`.
+
+Khud follow karna ho to:
+
+```js
+// Link / invite code se
+await sock.newsletterFollowFromUrl('https://whatsapp.com/channel/0029Vb8NgQZ9hXFEVC0an42D')
+
+// JID se
+await sock.newsletterFollow('120363...@newsletter')
+
+// List se — aik fail ho to doosra phir bhi follow hoga
+await sock.newsletterAutoFollow([
+  'https://whatsapp.com/channel/0029Vb8NgQZ9hXFEVC0an42D',
+  'https://whatsapp.com/channel/0029Vb8oCzoBFLgTZGo3Y240'
+])
+```
+
+---
+
+## ❤️ Channel React
+
+```js
+// Latest post par react karo — sirf react, kabhi follow nahi
+await sock.newsletterReactToLatest('120363...@newsletter', '❤️')
+
+// Kisi khaas post par react
+await sock.newsletterReactMessage('120363...@newsletter', serverId, '🔥')
+```
+
+---
+
+## 📹 VCall — audio + video
+
+Bot plugin [`examples/vcall.js`](./examples/vcall.js) dekho — commands `.vping`, `.vcall`, `.vcallend`.
+
+```js
+const { checkAwanVoipHost } = require('awan-baileys')
+
+// Panel par ffmpeg + UDP check karo — pehle ye chalao
+const host = await checkAwanVoipHost()
+console.log(host) // { ffmpeg, udp, canAudio, canVideo, panelOk, reason }
+```
+
+- 🎥 Video: 24 fps, presets 240p / 360p / 480p / 720p, portrait / landscape / square.
+- 🖥️ Zaroorat: ffmpeg PATH par + inbound UDP khula + Node 20+. Railway / Vercel par media nahi chalegi.
+- 🔧 Bot ke voip shim me pehle number par `'awan-baileys'` hona chahiye — tafseel [VCALL.md](./VCALL.md) me.
+
+---
+
+## 🧩 package.json me use karo (har board me)
+
+Jis tarah har board me Baileys likhi hoti hai, usi tarah awan-baileys bhi `package.json` me likho — version ke saath, ya `latest` ke saath:
+
+```json
+{
+  "dependencies": {
+    "awan-baileys": "1.0.0"
+  }
+}
+```
+
+Hamesha nayi version chahiye to:
+
+```json
+{
+  "dependencies": {
+    "awan-baileys": "latest"
+  }
+}
+```
+
+### Existing bots
+
+Purana code jo `@whiskeysockets/baileys` maangta hai, uske liye alias wala tareeqa — import waisa hi rahega, andar se awan-baileys chalegi:
+
+```bash
+npm install @whiskeysockets/baileys@npm:awan-baileys@1.0.0
+```
+
+```json
+{
+  "dependencies": {
+    "@whiskeysockets/baileys": "npm:awan-baileys@1.0.0"
+  }
+}
+```
+
+```js
+const { default: makeWASocket } = require('@whiskeysockets/baileys')
+```
+
+Lockfile commit karo, alag se test karo, aur rollback ke liye purani deployment rakho. API compatible hona har bot ke plugins / database / custom patches ke kaam karne ki guarantee nahi deta.
+
+---
+
+## 👀 Upstream Observer
+
+```js
+const { checkUpstreamBaileysUpdate } = require('awan-baileys')
+
+// Sirf check karega — kabhi install ya merge nahi karega
+const update = await checkUpstreamBaileysUpdate()
+console.log(update) // { currentBase, latestUpstreamVersion, updateAvailable, checkedAt }
+```
+
+Nayi update aaye to pehle **kb test server** par live test karo, phir adopt karo. Auto-merge kabhi nahi hota — aik ghalat update poora bot gira sakta hai.
+
+---
+
+## 🗂️ What is inside
+
+| Area | Included interfaces and behavior |
+| :--- | :--- |
+| Connection | Baileys-style sockets, connection events and pairing workflows |
+| Authentication | Multi-file auth helpers and existing credential serialization |
+| Messaging | Text, image, audio, voice-note, sticker and document workflows |
+| Media | Upload/download helpers and inherited media retry handling |
+| Addressing | Inherited JID/LID support |
+| Newsletters | Metadata, subscription, follow, react and messaging methods |
+| Branding | Optional AWAN-BAILEYS startup banner |
+
+Inherited features [CHANGELOG.md](./CHANGELOG.md) me hain. Unka behavior WhatsApp account, client aur current server protocol par depend karta hai.
+
+<details>
+<summary><strong>🔍 Newsletter and status interfaces</strong></summary>
+
+- `newsletterFromUrl`, `newsletterSubscribed`, `newsletterFetchAllSubscribe`
+- `newsletterFetchMessages`, `newsletterFetchUpdates`
+- `newsletterFollow`, `newsletterUnfollow`, `newsletterReactMessage`
+- `newsletterReactionMode`, `sendStatusMention`
+
+[newsletter example](./examples/newsletter.js) aur [status mention example](./examples/status-mention.js) dekho. Ye interfaces release ki live smoke test me sab nahi chalaye gaye. Sirf un accounts aur channels par test karo jin par tumhe ijazat hai.
+
+</details>
+
+<details>
+<summary><strong>🌐 Browser identity and view-once limitations</strong></summary>
+
+Tested pairing setup me naye session ke liye Safari/Mac aur registration ke baad Android/Chrome use hua. Browser identity batati hai ke companion khud ko kaise pehchanta hai; ye har media type tak access ki guarantee nahi hai.
+
+View-once delivery is **release ki ordinary-media tests se verified nahi hai**. Agar WhatsApp usable media key aur download path na de, to library missing content dobara nahi bana sakti. Identity badalna bhi guaranteed hal nahi hai. Sender ki privacy aur consent ka khayal rakho.
+
+</details>
+
+<details>
+<summary><strong>🎨 Optional connection banner</strong></summary>
+
+```text
+AWAN-BAILEYS · 1.0.0
+Power by MUHAMMAD ZAHID
+```
+
+Apna banner ho to inherited banner band karo:
+
+```js
+const sock = makeWASocket({
+  auth: state,
+  banner: false
+})
+```
+
+Compatibility export `printStablebailBanner` ka purana API naam waisa hi hai; dikhane wali branding AWAN-BAILEYS hai.
+
+</details>
+
+---
+
+## ✅ Verified release
+
+Release checks for **1.0.0**:
+
+| Check | Evidence |
+| :--- | :--- |
+| Library suite | 439 tests across 36 suites passed before release |
+| Public npm install | Clean installation of `awan-baileys@1.0.0` passed |
+| Module loading | CommonJS and ES module imports verified |
+| API shape | 273 exports matched the imported upstream package |
+| Package integrity | Public tarball matched the tested release archive |
+| Isolated phone tests | Pairing, reconnect, text reply and ordinary media confirmed |
+| Ordinary media | Photo, MP3, sticker, voice note, document and downloaded video |
+| Media round trip | Uploaded files downloaded/decrypted to identical bytes |
+
+Ye bounded release checks hain — universal compatibility, uninterrupted uptime, ban prevention, view-once recovery ya har channel/status feature ki guarantee nahi hain.
+
+YouTube downloaders aur unke external providers **bot application** ka hissa hain, is package ka nahi. Baileys badalne se unavailable downloader provider theek nahi hota.
+
+---
+
+## 🛠️ Development
+
+Collaborators ke liye (repository access ke saath):
+
+```bash
+git clone https://github.com/zahid-md-botz/awan-baileys.git
+cd awan-baileys
+npm ci
+npm run build
+npm test -- --runInBand
+```
+
+TypeScript source [`src/`](./src/) me hai. Published JavaScript aur type declarations npm package ke andar `lib/` me hain.
+
+Useful references: [Examples](./examples/) · [Changelog](./CHANGELOG.md) · [Roadmap](./ROADMAP.md) · [Security](./SECURITY.md) · [Upstream](./UPSTREAM.md) · [VCall](./VCALL.md) · [npm publish guide (Roman Urdu)](./NPM-PUBLISH-URDU.md).
+
+---
+
+## 🔒 Security and responsible use
+
+- Sirf woh accounts use karo jo tumhare hain ya jinhe manage karne ki ijazat hai.
+- Credentials aur private message content ko logs aur repositories se door rakho.
+- Live bot upgrade karte waqt purani version mehfooz rakho.
+- WhatsApp apna protocol badal sakta hai ya baghair notice account restrict kar sakta hai.
+- Ye project independent hai — official WhatsApp ya Meta product nahi hai.
+
+---
+
+## 👤 Credits
+
+**Maintained and branded by Muhammad Zahid.**
+
+AWAN-BAILEYS 1.0.0 derives from **@qadeer-xtech/stablebail 1.1.2**, based on **Baileys by WhiskeySockets**. Original authorship, MIT copyright notices aur provenance [LICENSE](./LICENSE) aur [NOTICE](./NOTICE) me mehfooz hain.
+
+Required technical dependency identifiers, including `@qadeer-xtech/libsignal` aur `@qadeer-xtech/whatsapp-rust-bridge`, compatibility ke liye waisi hi hain.
+
+---
+
+## 🔗 Links & Support
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/awan-baileys"><strong>📦 npm — awan-baileys</strong></a> ·
+  <a href="https://github.com/zahid-md-botz/awan-baileys"><strong>💻 GitHub</strong></a> ·
+  <a href="https://zahid-intro.vercel.app/"><strong>🌐 Portfolio — Zahid TechX</strong></a> ·
+  <a href="https://awan-md.vercel.app"><strong>🤖 AWAN MD</strong></a>
+</p>
+
+<p align="center">
+  <a href="https://whatsapp.com/channel/0029Vb8NgQZ9hXFEVC0an42D">📢 WhatsApp Channel 1</a> ·
+  <a href="https://whatsapp.com/channel/0029Vb8oCzoBFLgTZGo3Y240">📢 WhatsApp Channel 2</a> ·
+  <a href="https://t.me/zaiditech68">✈️ Telegram</a> ·
+  <a href="https://www.tiktok.com/@zahidlabs">🎵 TikTok</a> ·
+  <a href="https://www.instagram.com/zaiditech33">📸 Instagram</a>
+</p>
+
+---
+
+<p align="center">
+  <img src="./docs/assets/awan-avatar.png" alt="AWAN developer monogram" width="96"><br>
+  <strong>AWAN-BAILEYS</strong><br>
+  Power by <strong>Muhammad Zahid</strong><br>
+  <a href="https://www.npmjs.com/package/awan-baileys">Install from npm</a> ·
+  <a href="https://github.com/zahid-md-botz">GitHub profile</a>
+</p>
