@@ -1,5 +1,13 @@
 # awan-baileys
 
+## 1.0.3 — pairing fix (dead code khatam, notification wapas)
+
+- Asal masla: `requestPairingCode` fire-and-forget `sendNode()` se IQ bhejta tha — server mana bhi kar de (bad-request, rate-overlimit, 405 client_too_old) to code mil jata tha. Phone par code dalo to pehle endless "Logging in...", phir "Couldn't link device", aur koi notification bhi nahi aati thi.
+- Fix (official Baileys 7.3.1 wala tareeqa): `sendCompanionHello()` ab `query()` se server ke jawab ka intezar karta hai; mana kare to code nahi milta, asal error throw hota hai aur creds wapas roll back hote hain.
+- Fix 2: version pin taza kiya — [2, 3000, 1054670094] → [2, 3000, 1060782073] (sw.js se live check kiya). Purana pin pairing ko khamoshi se fail karta hai (405 client_too_old). Purana AWAN MD bot is liye chalta tha ke wo `fetchLatestBaileysVersion()` se har 6 ghante taza version leta hai; mini bot pin par chalta tha.
+- Notification: `should_show_push_notification: 'true'` pehle se IQ me hai — server hello manzoor kare to phone par notification aati hai; ab hello ka jawab check hota hai is liye dead code par notification ka intezar nahi karna parega.
+- Checks: changed lib files `node --check` pass. Live pairing test is VM se nahi ho saka — is VM ka network WhatsApp ke socket se TLS handshake nahi karne deta (egress proxy; `ws` library proxy use nahi karti). Live proof KataBump par mini bot se hoga: 1.0.3 install → fresh code → notification + link.
+
 ## 1.0.2 — private-chat CTA buttons + vcall engine bundled
 
 - Fix: private chat me channel link aur copy button ab ASLI button hain — 1–3 buttons hon to `buttonsMessage` me link/copy native-flow button (type 2 + nativeFlowInfo) aata hai, text nahi. Screenshot wala list menu (10 categories) bhi `listMessage` banke dikhta hai.

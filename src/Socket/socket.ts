@@ -828,14 +828,36 @@ export const makeSocket = (config: SocketConfig) => {
 			throw new Error('Custom pairing code must be exactly 8 chars')
 		}
 
-		authState.creds.pairingCode = pairingCode
-
-		authState.creds.me = {
+		const previous = { me: authState.creds.me, pairingCode: authState.creds.pairingCode }
+		const me = {
 			id: jidEncode(phoneNumber, 's.whatsapp.net'),
 			name: '~'
 		}
+		authState.creds.pairingCode = pairingCode
+		authState.creds.me = me
 		ev.emit('creds.update', authState.creds)
-		await sendNode({
+		// companion_hello is an RPC in WA Web: wait for the reply, so a refused
+		// request (bad-request, rate-overlimit, 405 client_too_old, ...) rejects
+		// instead of returning a code that can never link. Pehle fire-and-forget
+		// sendNode() tha — server mana bhi kar de to code mil jata tha, phone par
+		// "Couldn't link device" aata tha aur koi notification bhi nahi aati thi.
+		try {
+			await sendCompanionHello(me.id, pairingCode)
+		} catch (error) {
+			// without this, the next connection would see creds.me and log in with credentials that were never registered.
+			// Leave the creds alone if a later call has replaced them.
+			if (authState.creds.pairingCode === pairingCode && authState.creds.me === me) {
+				authState.creds.pairingCode = previous.pairingCode
+				authState.creds.me = previous.me
+				ev.emit('creds.update', authState.creds)
+			}
+			throw error
+		}
+		return pairingCode
+	}
+
+	const sendCompanionHello = async (jid: string, pairingCode: string) => {
+		return query({
 			tag: 'iq',
 			attrs: {
 				to: S_WHATSAPP_NET,
@@ -847,9 +869,8 @@ export const makeSocket = (config: SocketConfig) => {
 				{
 					tag: 'link_code_companion_reg',
 					attrs: {
-						jid: authState.creds.me.id,
+						jid,
 						stage: 'companion_hello',
-
 						should_show_push_notification: 'true'
 					},
 					content: [
@@ -888,9 +909,7 @@ export const makeSocket = (config: SocketConfig) => {
 				}
 			]
 		})
-		return authState.creds.pairingCode
 	}
-
 	async function generatePairingKey() {
 		const salt = randomBytes(32)
 		const randomIv = randomBytes(16)

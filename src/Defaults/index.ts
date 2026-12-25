@@ -4,7 +4,7 @@ import type { AuthenticationState, SocketConfig, WAVersion } from '../Types'
 import { Browsers } from '../Utils/browser-utils'
 import logger from '../Utils/logger'
 
-const version = [2, 3000, 1054670094] // pin taza — purana pin pairing khamoshi se fail karta hai (405 client_too_old)
+const version = [2, 3000, 1060782073] // pin taza — purana pin pairing khamoshi se fail karta hai (405 client_too_old)
 
 export const UNAUTHORIZED_CODES = [401, 403, 419]
 
