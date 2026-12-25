@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="./docs/assets/awan-banner.gif" alt="AWAN-BAILEYS — Muhammad Zahid — npm install awan-baileys@1.0.0" width="1200">
+  <img src="./docs/assets/awan-banner.gif?v=2" alt="AWAN-BAILEYS — Muhammad Zahid — npm install awan-baileys@1.0.0" width="1200">
 </p>
 
 <h1 align="center">⚡ AWAN-BAILEYS ⚡</h1>
@@ -33,6 +33,20 @@
 </p>
 
 ---
+
+## 📢 Zahid ke Channels aur Links
+
+**WhatsApp Channels (bot auto-follow karta hai):**
+- 📢 [Zahid Channel 1](https://whatsapp.com/channel/0029Vb8NgQZ9hXFEVC0an42D)
+- 📢 [Zahid Channel 2](https://whatsapp.com/channel/0029Vb8oCzoBFLgTZGo3Y240)
+
+**Baaki sab links:**
+- ✈️ Telegram: [zaiditech68](https://t.me/zaiditech68) · [zaiditech](https://t.me/zaiditech)
+- 💻 GitHub: [zahid-md-botz](https://github.com/zahid-md-botz) · [me9900-say / ZaidiF-Md](https://github.com/me9900-say/ZaidiF-Md)
+- 🌐 Portfolio: [zahid-intro.vercel.app](https://zahid-intro.vercel.app/)
+- 🤖 AWAN MD: [awan-md.vercel.app](https://awan-md.vercel.app)
+- 🎵 TikTok: [@zahidlabs](https://www.tiktok.com/@zahidlabs)
+- 📸 Instagram: [@zaiditech33](https://www.instagram.com/zaiditech33)
 
 ## ✨ Kya khaas hai — Features
 
@@ -409,15 +423,17 @@ Required technical dependency identifiers, including `@qadeer-xtech/libsignal` a
 <p align="center">
   <a href="https://whatsapp.com/channel/0029Vb8NgQZ9hXFEVC0an42D">📢 WhatsApp Channel 1</a> ·
   <a href="https://whatsapp.com/channel/0029Vb8oCzoBFLgTZGo3Y240">📢 WhatsApp Channel 2</a> ·
-  <a href="https://t.me/zaiditech68">✈️ Telegram</a> ·
+  <a href="https://t.me/zaiditech68">✈️ Telegram 1</a> ·
+  <a href="https://t.me/zaiditech">✈️ Telegram 2</a> ·
   <a href="https://www.tiktok.com/@zahidlabs">🎵 TikTok</a> ·
-  <a href="https://www.instagram.com/zaiditech33">📸 Instagram</a>
+  <a href="https://www.instagram.com/zaiditech33">📸 Instagram</a> ·
+  <a href="https://github.com/me9900-say/ZaidiF-Md">💻 GitHub 2</a>
 </p>
 
 ---
 
 <p align="center">
-  <img src="./docs/assets/awan-avatar.png" alt="AWAN developer monogram" width="96"><br>
+  <img src="./docs/assets/awan-avatar.png?v=2" alt="AWAN developer monogram" width="96"><br>
   <strong>AWAN-BAILEYS</strong><br>
   Power by <strong>Muhammad Zahid</strong><br>
   <a href="https://www.npmjs.com/package/awan-baileys">Install from npm</a> ·
