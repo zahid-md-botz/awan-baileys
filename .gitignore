@@ -1,0 +1,8 @@
+node_modules/
+*.tgz
+coverage/
+auth_info/
+baileys_auth_info/
+.env
+.env.*
+*.log

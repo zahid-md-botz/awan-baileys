@@ -1,0 +1,15 @@
+NOTICE
+
+awan-baileys 1.0.0
+Fork maintained by MUHAMMAD ZAHID.
+Repository: https://github.com/zahid-md-botz/awan-baileys
+
+This fork derives from @qadeer-xtech/stablebail 1.1.2,
+commit 987a3528b9e7449af0873d9274345964558c74c9,
+maintained by Team Qadeer (Qadeer-Xtech), itself based on
+Baileys by WhiskeySockets. Original protocol code and fixes are not
+claimed as original work by this fork's maintainer.
+
+The whole package is MIT licensed. Original copyright and permission
+notices are preserved in LICENSE. Dependency namespaces and existing
+serialization markers remain unchanged for compatibility.
