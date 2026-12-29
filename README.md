@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="./docs/assets/awan-banner.gif?v=2" alt="AWAN-BAILEYS — Muhammad Zahid — npm install @zaidi-techx/awan-baileys@1.0.3" width="1200">
+  <img src="./docs/assets/awan-banner.gif?v=2" alt="AWAN-BAILEYS — Muhammad Zahid — npm install @zahidtechx/awan-baileys@1.0.3" width="1200">
 </p>
 
 <h1 align="center">⚡ AWAN-BAILEYS ⚡</h1>
@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@zaidi-techx/awan-baileys"><img src="https://img.shields.io/npm/v/@zaidi-techx/awan-baileys?style=for-the-badge&color=E60023&label=npm" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@zahidtechx/awan-baileys"><img src="https://img.shields.io/npm/v/@zahidtechx/awan-baileys?style=for-the-badge&color=E60023&label=npm" alt="npm version"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-E60023?style=for-the-badge" alt="MIT license"></a>
   <a href="https://nodejs.org/"><img src="https://img.shields.io/badge/tested_on-Node.js_22-111111?style=for-the-badge" alt="Tested on Node.js 22"></a>
   <a href="https://github.com/zahid-md-botz/awan-baileys/actions/workflows/ci.yml"><img src="https://github.com/zahid-md-botz/awan-baileys/actions/workflows/ci.yml/badge.svg" alt="Library CI"></a>
@@ -69,7 +69,7 @@
 Aik command:
 
 ```bash
-npm install @zaidi-techx/awan-baileys@1.0.3
+npm install @zahidtechx/awan-baileys@1.0.3
 ```
 
 **Node.js 22** use karo — isi par is release ki install aur live smoke tests hui hain. Engine guard ko Node.js 20 ya naya chahiye.
@@ -77,10 +77,10 @@ npm install @zaidi-techx/awan-baileys@1.0.3
 Install confirm karo:
 
 ```bash
-node -e "const p=require('@zaidi-techx/awan-baileys/package.json'); console.log(p.name, p.version)"
+node -e "const p=require('@zahidtechx/awan-baileys/package.json'); console.log(p.name, p.version)"
 ```
 
-Expected output: `@zaidi-techx/awan-baileys 1.0.3`.
+Expected output: `@zahidtechx/awan-baileys 1.0.3`.
 
 ---
 
@@ -91,7 +91,7 @@ Expected output: `@zaidi-techx/awan-baileys 1.0.3`.
 ```bash
 mkdir my-bot && cd my-bot
 npm init -y
-npm install @zaidi-techx/awan-baileys@1.0.3
+npm install @zahidtechx/awan-baileys@1.0.3
 ```
 
 ### Step 2 — Bot file banao (`index.js`)
@@ -138,7 +138,7 @@ const {
   default: makeWASocket,
   Browsers,
   useMultiFileAuthState
-} = require('@zaidi-techx/awan-baileys')
+} = require('@zahidtechx/awan-baileys')
 
 async function start() {
   const { state, saveCreds } = await useMultiFileAuthState('./auth')
@@ -170,7 +170,7 @@ Ye socket banata hai aur credentials save karta hai. Pairing flow [pairing-code 
 import makeWASocket, {
   Browsers,
   useMultiFileAuthState
-} from '@zaidi-techx/awan-baileys'
+} from '@zahidtechx/awan-baileys'
 ```
 
 ⚠️ `auth/` folder ko Git me mat daalo. Pairing codes, session credentials, media keys ya tokens kabhi share mat karo.
@@ -221,7 +221,7 @@ await sock.newsletterReactMessage('120363...@newsletter', serverId, '🔥')
 Bot plugin [`examples/vcall.js`](./examples/vcall.js) dekho — commands `.vping`, `.vcall`, `.vcallend`.
 
 ```js
-const { checkAwanVoipHost } = require('@zaidi-techx/awan-baileys')
+const { checkAwanVoipHost } = require('@zahidtechx/awan-baileys')
 
 // Panel par ffmpeg + UDP check karo — pehle ye chalao
 const host = await checkAwanVoipHost()
@@ -230,7 +230,7 @@ console.log(host) // { ffmpeg, udp, canAudio, canVideo, panelOk, reason }
 
 - 🎥 Video: 24 fps, presets 240p / 360p / 480p / 720p, portrait / landscape / square.
 - 🖥️ Zaroorat: ffmpeg PATH par + inbound UDP khula + Node 20+. Railway / Vercel par media nahi chalegi.
-- 🔧 Bot ke voip shim me pehle number par `'@zaidi-techx/awan-baileys'` hona chahiye — tafseel [VCALL.md](./VCALL.md) me.
+- 🔧 Bot ke voip shim me pehle number par `'@zahidtechx/awan-baileys'` hona chahiye — tafseel [VCALL.md](./VCALL.md) me.
 
 ---
 
@@ -241,7 +241,7 @@ Jis tarah har board me Baileys likhi hoti hai, usi tarah awan-baileys bhi `packa
 ```json
 {
   "dependencies": {
-    "@zaidi-techx/awan-baileys": "1.0.3"
+    "@zahidtechx/awan-baileys": "1.0.3"
   }
 }
 ```
@@ -251,7 +251,7 @@ Hamesha nayi version chahiye to:
 ```json
 {
   "dependencies": {
-    "@zaidi-techx/awan-baileys": "latest"
+    "@zahidtechx/awan-baileys": "latest"
   }
 }
 ```
@@ -261,13 +261,13 @@ Hamesha nayi version chahiye to:
 Purana code jo `@whiskeysockets/baileys` maangta hai, uske liye alias wala tareeqa — import waisa hi rahega, andar se awan-baileys chalegi:
 
 ```bash
-npm install @whiskeysockets/baileys@npm:@zaidi-techx/awan-baileys@1.0.3
+npm install @whiskeysockets/baileys@npm:@zahidtechx/awan-baileys@1.0.3
 ```
 
 ```json
 {
   "dependencies": {
-    "@whiskeysockets/baileys": "npm:@zaidi-techx/awan-baileys@1.0.3"
+    "@whiskeysockets/baileys": "npm:@zahidtechx/awan-baileys@1.0.3"
   }
 }
 ```
@@ -283,7 +283,7 @@ Lockfile commit karo, alag se test karo, aur rollback ke liye purani deployment 
 ## 👀 Upstream Observer
 
 ```js
-const { checkUpstreamBaileysUpdate } = require('@zaidi-techx/awan-baileys')
+const { checkUpstreamBaileysUpdate } = require('@zahidtechx/awan-baileys')
 
 // Sirf check karega — kabhi install ya merge nahi karega
 const update = await checkUpstreamBaileysUpdate()
@@ -420,7 +420,7 @@ Required technical dependency identifiers, including `@qadeer-xtech/libsignal` a
 ## 🔗 Links & Support
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@zaidi-techx/awan-baileys"><strong>📦 npm — awan-baileys</strong></a> ·
+  <a href="https://www.npmjs.com/package/@zahidtechx/awan-baileys"><strong>📦 npm — awan-baileys</strong></a> ·
   <a href="https://github.com/zahid-md-botz/awan-baileys"><strong>💻 GitHub</strong></a> ·
   <a href="https://zahid-intro.vercel.app/"><strong>🌐 Portfolio — Zahid TechX</strong></a> ·
   <a href="https://awan-md.vercel.app"><strong>🤖 AWAN MD</strong></a>
@@ -442,6 +442,6 @@ Required technical dependency identifiers, including `@qadeer-xtech/libsignal` a
   <img src="./docs/assets/awan-avatar.png?v=2" alt="AWAN developer monogram" width="96"><br>
   <strong>AWAN-BAILEYS</strong><br>
   Power by <strong>Muhammad Zahid</strong><br>
-  <a href="https://www.npmjs.com/package/@zaidi-techx/awan-baileys">Install from npm</a> ·
+  <a href="https://www.npmjs.com/package/@zahidtechx/awan-baileys">Install from npm</a> ·
   <a href="https://github.com/zahid-md-botz">GitHub profile</a>
 </p>

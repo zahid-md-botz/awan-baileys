@@ -71,7 +71,7 @@ export const pickAwanVideoConfig = (dims: { w: number; h: number } | null): Awan
  * 'awan-baileys' tha hi nahi (sirf baileys / adiwajshing /
  * itsliaaa), is liye voip awan-baileys ko kabhi pakadta hi nahi tha.
  */
-export const AWAN_BAILEYS_CANDIDATES = ['@zaidi-techx/awan-baileys', 'awan-baileys', 'baileys', '@whiskeysockets/baileys', '@itsliaaa/baileys'] as const
+export const AWAN_BAILEYS_CANDIDATES = ['@zahidtechx/awan-baileys', 'awan-baileys', 'baileys', '@whiskeysockets/baileys', '@itsliaaa/baileys'] as const
 
 export type AwanVoipHostCheck = {
 	ffmpeg: boolean

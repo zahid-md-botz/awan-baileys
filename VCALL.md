@@ -8,7 +8,7 @@ bot ki `lib/voip` se liye gaye, `wahab` naam 0):
 - `media/h264.js`, `call/WaCallMediaSession.js`, `signaling/*`
 - `relay/WaManualRelay.js` — node:dgram UDP4, DTLS, SCTP, STUN
 - `index.js` — video presets (240p-720p), upgradeToVideo, peer_video
-- `shim/baileys-resolve.js` — `@zaidi-techx/awan-baileys` PEHLE dhoondhta hai
+- `shim/baileys-resolve.js` — `@zahidtechx/awan-baileys` PEHLE dhoondhta hai
 
 Koi bhi bot jo awan-baileys install kare, usko alag se `lib/voip` copy
 nahi karna — vcall plugin (`examples/vcall.js`) engine ko library se hi

@@ -2,7 +2,7 @@
 
 ## 1.0.3 — pairing fix (dead code khatam, notification wapas)
 
-- **Package rename (2026-12-29):** npm ne purana naam `awan-baileys` security hold par daal diya (malicious code ka ilzaam) — naya naam `@zaidi-techx/awan-baileys` hai. Install: `npm install @zaidi-techx/awan-baileys@1.0.3`. Purane naam se publish dobara nahi hoga (registry 404).
+- **Package rename (2026-12-29):** npm ne purana naam `awan-baileys` security hold par daal diya (malicious code ka ilzaam) — naya naam `@zahidtechx/awan-baileys` hai. Install: `npm install @zahidtechx/awan-baileys@1.0.3`. Purane naam se publish dobara nahi hoga (registry 404).
 - Asal masla: `requestPairingCode` fire-and-forget `sendNode()` se IQ bhejta tha — server mana bhi kar de (bad-request, rate-overlimit, 405 client_too_old) to code mil jata tha. Phone par code dalo to pehle endless "Logging in...", phir "Couldn't link device", aur koi notification bhi nahi aati thi.
 - Fix (official Baileys 7.3.1 wala tareeqa): `sendCompanionHello()` ab `query()` se server ke jawab ka intezar karta hai; mana kare to code nahi milta, asal error throw hota hai aur creds wapas roll back hote hain.
 - Fix 2: version pin taza kiya — [2, 3000, 1054670094] → [2, 3000, 1060782073] (sw.js se live check kiya). Purana pin pairing ko khamoshi se fail karta hai (405 client_too_old). Purana AWAN MD bot is liye chalta tha ke wo `fetchLatestBaileysVersion()` se har 6 ghante taza version leta hai; mini bot pin par chalta tha.
