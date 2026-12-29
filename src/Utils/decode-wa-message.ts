@@ -261,6 +261,29 @@ export function decodeMessageNode(stanza: BinaryNode, meId: string, meLid: strin
 	}
 }
 
+// AWAN 2026-12-29 ("Waiting for this message" log flood): har decrypt failure
+// par logger.error chalta tha — phone ke har retry par wahi galti dobara log
+// hoti thi. Ab ek message id par sirf pehli galti error par log hoti hai;
+// dobara wahi id aaye to sirf debug + ginti. Retry machinery ko kuch nahi hota.
+const decryptFailureLog = new Map<string, { count: number; firstAt: number }>()
+const DECRYPT_LOG_TTL_MS = 10 * 60 * 1000
+const DECRYPT_LOG_MAX_IDS = 1000
+const noteDecryptFailure = (msgId: string | undefined | null): { first: boolean; count: number } => {
+	const id = msgId || 'unknown'
+	const now = Date.now()
+	const prev = decryptFailureLog.get(id)
+	if (prev && now - prev.firstAt < DECRYPT_LOG_TTL_MS) {
+		prev.count += 1
+		return { first: false, count: prev.count }
+	}
+	if (decryptFailureLog.size >= DECRYPT_LOG_MAX_IDS) {
+		const oldest = decryptFailureLog.keys().next().value
+		if (oldest) decryptFailureLog.delete(oldest)
+	}
+	decryptFailureLog.set(id, { count: 1, firstAt: now })
+	return { first: true, count: 1 }
+}
+
 export const decryptMessageNode = (
 	stanza: BinaryNode,
 	meId: string,
@@ -383,7 +406,12 @@ export const decryptMessageNode = (
 							isSessionRecordError: isSessionRecordError(err)
 						}
 
+						const failure = noteDecryptFailure(fullMessage.key?.id)
+					if (failure.first) {
 						logger.error(errorContext, 'failed to decrypt message')
+					} else {
+						logger.debug({ key: fullMessage.key, count: failure.count }, 'failed to decrypt message (repeat, suppressed)')
+					}
 
 						fullMessage.messageStubType = proto.WebMessageInfo.StubType.CIPHERTEXT
 						fullMessage.messageStubParameters = [err.message.toString()]

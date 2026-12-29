@@ -292,6 +292,27 @@ export function decryptEventResponse(
 	}
 }
 
+// AWAN 2026-12-29: MESSAGE_EDIT decrypt ki galti bhi har retry par warn hoti
+// thi. Ek target id par sirf pehli warn, dobara sirf debug (dekho
+// decode-wa-message.ts noteDecryptFailure).
+const editDecryptLog = new Map<string, number>()
+const EDIT_LOG_TTL_MS = 10 * 60 * 1000
+const EDIT_LOG_MAX_IDS = 1000
+const logEditDecryptOnce = (id: string | undefined | null, log: () => void) => {
+	const key = id || 'unknown'
+	const now = Date.now()
+	const first = editDecryptLog.get(key)
+	if (first !== undefined && now - first < EDIT_LOG_TTL_MS) {
+		return
+	}
+	if (editDecryptLog.size >= EDIT_LOG_MAX_IDS) {
+		const oldest = editDecryptLog.keys().next().value
+		if (oldest) editDecryptLog.delete(oldest)
+	}
+	editDecryptLog.set(key, now)
+	log()
+}
+
 export const processMessage = async (
 	message: WAMessage,
 	{
@@ -347,10 +368,10 @@ export const processMessage = async (
 			const messageSecret =
 				originalContent?.messageContextInfo?.messageSecret || normalizedOriginal?.messageContextInfo?.messageSecret
 			if (!messageSecret) {
-				logger?.warn(
+				logEditDecryptOnce(target.id, () => logger?.warn(
 					{ targetMessageId: target.id, remoteJid: targetKey.remoteJid },
 					'cannot decrypt MESSAGE_EDIT: original message or messageSecret is missing from getMessage store'
-				)
+				))
 				return
 			}
 
@@ -388,7 +409,7 @@ export const processMessage = async (
 
 			logger?.debug({ targetMessageId: editedMessage.key.id }, 'decrypted encrypted WhatsApp message edit')
 		} catch (err) {
-			logger?.warn({ err, targetMessageId: target.id }, 'failed to decrypt encrypted WhatsApp MESSAGE_EDIT')
+			logEditDecryptOnce(target.id, () => logger?.warn({ err, targetMessageId: target.id }, 'failed to decrypt encrypted WhatsApp MESSAGE_EDIT'))
 		}
 
 		return

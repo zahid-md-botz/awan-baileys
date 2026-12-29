@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <img src="./docs/assets/awan-banner.gif?v=2" alt="AWAN-BAILEYS — Muhammad Zahid — npm install @zahidtechx/awan-baileys@1.0.3" width="1200">
+  <img src="./docs/assets/awan-banner.gif?v=2" alt="AWAN-BAILEYS — Muhammad Zahid — npm install @zahidtechx/awan-baileys@1.0.4" width="1200">
 </p>
 
 <h1 align="center">⚡ AWAN-BAILEYS ⚡</h1>
@@ -69,7 +69,7 @@
 Aik command:
 
 ```bash
-npm install @zahidtechx/awan-baileys@1.0.3
+npm install @zahidtechx/awan-baileys@1.0.4
 ```
 
 **Node.js 22** use karo — isi par is release ki install aur live smoke tests hui hain. Engine guard ko Node.js 20 ya naya chahiye.
@@ -80,7 +80,7 @@ Install confirm karo:
 node -e "const p=require('@zahidtechx/awan-baileys/package.json'); console.log(p.name, p.version)"
 ```
 
-Expected output: `@zahidtechx/awan-baileys 1.0.3`.
+Expected output: `@zahidtechx/awan-baileys 1.0.4`.
 
 ---
 
@@ -91,7 +91,7 @@ Expected output: `@zahidtechx/awan-baileys 1.0.3`.
 ```bash
 mkdir my-bot && cd my-bot
 npm init -y
-npm install @zahidtechx/awan-baileys@1.0.3
+npm install @zahidtechx/awan-baileys@1.0.4
 ```
 
 ### Step 2 — Bot file banao (`index.js`)
@@ -241,7 +241,7 @@ Jis tarah har board me Baileys likhi hoti hai, usi tarah awan-baileys bhi `packa
 ```json
 {
   "dependencies": {
-    "@zahidtechx/awan-baileys": "1.0.3"
+    "@zahidtechx/awan-baileys": "1.0.4"
   }
 }
 ```
@@ -261,13 +261,13 @@ Hamesha nayi version chahiye to:
 Purana code jo `@whiskeysockets/baileys` maangta hai, uske liye alias wala tareeqa — import waisa hi rahega, andar se awan-baileys chalegi:
 
 ```bash
-npm install @whiskeysockets/baileys@npm:@zahidtechx/awan-baileys@1.0.3
+npm install @whiskeysockets/baileys@npm:@zahidtechx/awan-baileys@1.0.4
 ```
 
 ```json
 {
   "dependencies": {
-    "@whiskeysockets/baileys": "npm:@zahidtechx/awan-baileys@1.0.3"
+    "@whiskeysockets/baileys": "npm:@zahidtechx/awan-baileys@1.0.4"
   }
 }
 ```
@@ -333,7 +333,7 @@ View-once delivery is **release ki ordinary-media tests se verified nahi hai**. 
 <summary><strong>🎨 Optional connection banner</strong></summary>
 
 ```text
-AWAN-BAILEYS · 1.0.3
+AWAN-BAILEYS · 1.0.4
 Power by MUHAMMAD ZAHID
 ```
 
@@ -353,6 +353,8 @@ Compatibility export `printStablebailBanner` ka purana API naam waisa hi hai; di
 ---
 
 ## ✅ Verified release
+
+**1.0.4** — extra `}` fix in `src/Socket/messages-send.ts` (Wahab comparison: awan Wahab ka superset hai — view-once aur private-chat buttons dono me same ya behtar; port karne ko kuch nahi mila). Is ke baad 1.0.4 Trusted Publishing (OIDC) se publish hogi — koi token nahi, koi expiry nahi.
 
 **1.0.3** — pairing fix (code ab dead nahi): `requestPairingCode` ab server ke jawab ka intezar karta hai — mana kare to code milne ke bajaye asal error aata hai; version pin taza [2, 3000, 1060782073] (purana pin 405 client_too_old se pairing khamoshi se fail karta tha). Mini-bot live test abhi baaki hai.
 

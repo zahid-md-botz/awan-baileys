@@ -1541,7 +1541,6 @@ return 'chat_theme'
 					messageId: generateMessageIDV2(sock.user?.id),
 					...options
 				})
-				}
 				const isEventMsg = 'event' in content && !!content.event
 				const isDeleteMsg = 'delete' in content && !!content.delete
 				const isEditMsg = 'edit' in content && !!content.edit
