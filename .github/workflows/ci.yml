@@ -21,7 +21,7 @@ jobs:
           npm init -y > /dev/null
           npm install "$GITHUB_WORKSPACE"/*-awan-baileys-*.tgz
           node --input-type=module -e "
-            import * as B from '@zaidi-techx/awan-baileys';
+            import * as B from '@zahidtechx/awan-baileys';
             const n = Object.keys(B).length;
             console.log('exports:', n);
             if (typeof B.default !== 'function') throw new Error('default export (makeWASocket) missing');
