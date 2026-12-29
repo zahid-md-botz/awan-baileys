@@ -19,9 +19,9 @@ jobs:
         run: |
           mkdir -p /tmp/smoke && cd /tmp/smoke
           npm init -y > /dev/null
-          npm install "$GITHUB_WORKSPACE"/awan-baileys-*.tgz
+          npm install "$GITHUB_WORKSPACE"/*-awan-baileys-*.tgz
           node --input-type=module -e "
-            import * as B from 'awan-baileys';
+            import * as B from '@zaidi-techx/awan-baileys';
             const n = Object.keys(B).length;
             console.log('exports:', n);
             if (typeof B.default !== 'function') throw new Error('default export (makeWASocket) missing');
