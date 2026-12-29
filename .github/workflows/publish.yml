@@ -1,9 +1,15 @@
 name: Publish
 
 # Trusted Publishing (OIDC) — koi token nahi, koi expiry nahi, koi password nahi.
+
 # Ek dafa setup (npm package Settings -> Trusted Publishers -> ye repo + ye workflow),
 # phir har publish: GitHub repo -> Actions -> Publish -> Run workflow. Bas.
+
 # Purana NPM_TOKEN secret iske baad zaroori nahi — test publish ke baad revoke kar dena.
+
+# NOTE: npm 11.5.1+ chahiye — Trusted Publishing (OIDC) us se pehle ke npm me nahi hai.
+# Node 20 ke saath npm 10 aata hai, is liye npm ko latest par upgrade karna zaroori hai.
+
 on:
   workflow_dispatch:
 
@@ -18,5 +24,6 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
+      - run: npm install -g npm@latest
       - run: npm publish --provenance --access public
