@@ -1,5 +1,11 @@
 # awan-baileys
 
+## 1.0.4 — extra `}` fix + Wahab comparison (superseta confirm)
+
+- **Extra `}` fix:** `src/Socket/messages-send.ts` (~1544) me ek extra closing brace `else` block ko jaldi band kar deta tha — `fullMsg` baad wali lines me scope se bahar ho jata tha. Ye defect Dec-27 ki three-way comparison (COMPARE.md flag #2) me pehle se darj tha. Sirf wo ek `}` line delete ki hai; `lib` pehle se sahi tha. Verify: braces 422/422, library load test OK, `wahab` 0 hits.
+- **Wahab comparison (2026-12-29):** Wahab Baileys 1.0.2 ko awan-baileys 1.0.3 se line-by-line milaya — view-once, private-chat buttons, sab kuch. **Wahab me aisa kuch nahi jo awan me na ho; awan Wahab ka strict superset hai** (pairing fix, private-chat buttons converter, biz-strip, WMex follow fix, auto-follow, v4 log dedupe, vcall, upstream observer — sab awan-only; view-once logic dono me byte-level same). Port karne ko kuch nahi mila.
+- **Publish:** 1.0.4 Trusted Publishing (OIDC) se publish hogi — koi token nahi, koi expiry nahi, package hamesha public rahega.
+
 ## 1.0.3 — pairing fix (dead code khatam, notification wapas)
 
 - **Package rename (2026-12-29):** npm ne purana naam `awan-baileys` security hold par daal diya (malicious code ka ilzaam) — naya naam `@zahidtechx/awan-baileys` hai. Install: `npm install @zahidtechx/awan-baileys@1.0.3`. Purane naam se publish dobara nahi hoga (registry 404).
