@@ -1,6 +1,6 @@
 // Connect with a pairing code instead of scanning a QR.
 // Run: node examples/pairing-code.js 92XXXXXXXXXX
-import makeWASocket, { useMultiFileAuthState, DisconnectReason } from 'awan-baileys'
+import makeWASocket, { useMultiFileAuthState, DisconnectReason } from '@zaidi-techx/awan-baileys'
 import { Boom } from '@hapi/boom'
 
 const phone = process.argv[2]

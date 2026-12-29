@@ -1,6 +1,6 @@
 // Channels (newsletters): list the ones this account follows, read a
 // channel's info and recent messages, and post a text update.
-import makeWASocket, { useMultiFileAuthState } from 'awan-baileys'
+import makeWASocket, { useMultiFileAuthState } from '@zaidi-techx/awan-baileys'
 
 const { state, saveCreds } = await useMultiFileAuthState('auth_info')
 const sock = makeWASocket({ auth: state })

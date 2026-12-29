@@ -152,7 +152,7 @@ async function saveQuotedMedia(m, mek) {
   }
   if (!node) return null;
 
-  const { downloadContentFromMessage } = require("awan-baileys");
+  const { downloadContentFromMessage } = require("@zaidi-techx/awan-baileys");
   const stream = await downloadContentFromMessage(node, kind);
   const chunks = [];
   for await (const c of stream) chunks.push(c);
@@ -175,7 +175,7 @@ cmd({
   console.log("[vcall] VPING FIRED");
   let host = "host check nahi ho saka";
   try {
-    const { checkAwanVoipHost } = require("awan-baileys");
+    const { checkAwanVoipHost } = require("@zaidi-techx/awan-baileys");
     const h = await checkAwanVoipHost();
     host = `ffmpeg: ${h.ffmpeg ? "✅" : "❌"} | UDP: ${h.udp ? "✅" : "❌"} | audio: ${h.canAudio ? "✅" : "❌"} | video: ${h.canVideo ? "✅" : "❌"}\n${h.reason}`;
   } catch (e) { host = "host check fail: " + (e?.message || e); }

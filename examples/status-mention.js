@@ -1,6 +1,6 @@
 // Post a status that mentions specific people (they get notified),
 // using the inherited sendStatusMention API.
-import makeWASocket, { useMultiFileAuthState } from 'awan-baileys'
+import makeWASocket, { useMultiFileAuthState } from '@zaidi-techx/awan-baileys'
 
 const { state, saveCreds } = await useMultiFileAuthState('auth_info')
 const sock = makeWASocket({ auth: state })
