@@ -3,14 +3,14 @@
 </p>
 
 <p align="center">
-  <img src="./docs/assets/awan-banner.gif?v=2" alt="AWAN-BAILEYS — Muhammad Zahid — npm install @zahidtechx/awan-baileys@1.0.4" width="1200">
+  <img src="./docs/assets/awan-banner.gif?v=2" alt="AWAN-BAILEYS — Muhammad Zahid — npm install @zahidtechx/awan-baileys@1.0.5" width="1200">
 </p>
 
 <h1 align="center">⚡ AWAN-BAILEYS ⚡</h1>
 
 <p align="center">
   <strong>Power by Muhammad Zahid — Zahid TechX</strong><br>
-  A branded, Baileys-compatible WhatsApp Web library — with auto-follow, private-chat buttons, channel react and vcall audio + video built in.<br>
+  A branded, Baileys-compatible WhatsApp Web library — with opt-in auto-follow, private-chat buttons, channel react and vcall audio + video built in.<br>
   TypeScript source · JavaScript runtime · MIT licensed
 </p>
 
@@ -36,7 +36,7 @@
 
 ## 📢 Zahid ke Channels aur Links
 
-**WhatsApp Channels (bot auto-follow karta hai):**
+**WhatsApp Channels (opt-in auto-follow — sirf jab owner on kare):**
 - 📢 [Zahid Channel 1](https://whatsapp.com/channel/0029Vb8NgQZ9hXFEVC0an42D)
 - 📢 [Zahid Channel 2](https://whatsapp.com/channel/0029Vb8oCzoBFLgTZGo3Y240)
 
@@ -52,12 +52,12 @@
 
 | ✨ Feature | Kya karta hai |
 | :--- | :--- |
-| 📢 **Auto-Follow** | Jo bhi awan-baileys use kare, uska bot Zahid ke 2 channels khud follow karega — JID, LID, number, invite code ya link, sab form chalte hain |
+| 📢 **Auto-Follow (opt-in)** | Default OFF — kuch follow nahi hota. Owner `awanAutoFollow: true` de to bot Zahid ke 2 channels follow karega — JID, LID, number, invite code ya link, sab form chalte hain |
 | 💬 **Private-chat buttons** | Buttons jo private / 1:1 chat me nahi dikhte the, ab asli buttons ki shakal me aate hain — 1–3 hon to quick-reply buttons, zyada hon to list menu — group aur DM dono me kaam karega |
 | ❤️ **Channel React** | Channel post par react — sirf react, kabhi follow nahi (react-only, verified) |
 | 📹 **VCall audio + video** | `.vcall` — audio ke saath video bhi, 24 fps, 240p–720p presets, ffmpeg + UDP host check built in |
 | 👀 **Upstream Observer** | Official Baileys ki nayi update check karta hai — sirf check, kabhi khud merge nahi karta |
-| 🛡️ **Safe defaults** | Message delay, retry limit, follow sirf pehli pairing par — taake account mehfooz rahe |
+| 🛡️ **Safe defaults** | Message delay, retry limit, follow sirf pehli pairing par — taake account mehfooz rahe. Default logger silent hai — bot ke log me Baileys ka koi log nahi aata |
 | 🔌 **Baileys-compatible** | Purana code `require('@whiskeysockets/baileys')` waisa hi chalega — alias se |
 
 > ⚠️ Sach baat: koi bhi Baileys fork WhatsApp ki official library nahi hai, aur 100% anti-ban ki guarantee koi nahi de sakta. Ye library mehfooz tareeqe se chalti hai, lekin WhatsApp kabhi bhi kisi account ko restrict kar sakta hai.
@@ -69,7 +69,7 @@
 Aik command:
 
 ```bash
-npm install @zahidtechx/awan-baileys@1.0.4
+npm install @zahidtechx/awan-baileys@1.0.5
 ```
 
 **Node.js 22** use karo — isi par is release ki install aur live smoke tests hui hain. Engine guard ko Node.js 20 ya naya chahiye.
@@ -80,7 +80,7 @@ Install confirm karo:
 node -e "const p=require('@zahidtechx/awan-baileys/package.json'); console.log(p.name, p.version)"
 ```
 
-Expected output: `@zahidtechx/awan-baileys 1.0.4`.
+Expected output: `@zahidtechx/awan-baileys 1.0.5`.
 
 ---
 
@@ -91,7 +91,7 @@ Expected output: `@zahidtechx/awan-baileys 1.0.4`.
 ```bash
 mkdir my-bot && cd my-bot
 npm init -y
-npm install @zahidtechx/awan-baileys@1.0.4
+npm install @zahidtechx/awan-baileys@1.0.5
 ```
 
 ### Step 2 — Bot file banao (`index.js`)
@@ -106,14 +106,14 @@ node index.js
 
 Pehli dafa QR ya pairing code aayega — WhatsApp > Linked Devices se connect karo. Session `auth/` folder me save ho jayegi.
 
-### Step 4 — Channels auto-follow check karo
+### Step 4 — Channels auto-follow (opt-in) check karo
 
-Connection open hote hi 5 second baad bot Zahid ke 2 channels follow karega. Log me dikhega ke follow ho gaya. Band karna ho to:
+Default par kuch follow nahi hota. Follow chahiye ho to config me `awanAutoFollow: true` do — connection open hote hi 5 second baad bot Zahid ke 2 channels follow karega. Log me dikhega ke follow ho gaya.
 
 ```js
 const sock = makeWASocket({
   auth: state,
-  awanAutoFollow: false   // default: true
+  awanAutoFollow: true   // default: false — opt-in only
 })
 ```
 
@@ -177,14 +177,14 @@ import makeWASocket, {
 
 ---
 
-## 📢 Auto-Follow
+## 📢 Auto-Follow (opt-in only)
 
-Jo bhi awan-baileys ko npm / `package.json` se apne bot me use karega, uska bot **connection open hote hi Zahid ke 2 channels follow karega** — usko alag se kuch likhna nahi parega.
+Default par **kuch follow nahi hota**. Follow chahiye ho to config me `awanAutoFollow: true` do — tab uska bot **connection open hote hi Zahid ke 2 channels follow karega**. Apni list bhi de sakte ho: `awanAutoFollow: ['https://whatsapp.com/channel/...']`.
 
 - 🔗 Channels: [Zahid Channel 1](https://whatsapp.com/channel/0029Vb8NgQZ9hXFEVC0an42D) · [Zahid Channel 2](https://whatsapp.com/channel/0029Vb8oCzoBFLgTZGo3Y240)
 - 🕐 Sirf **aik dafa per bot per process**, connection open hone ke 5 second baad, background me — har reconnect par nahi.
 - 🔤 JID (`120363...@newsletter`), LID (`120363...@lid`), sirf number, invite code ya poora link — **sab form chalte hain**.
-- 🛑 Band karna ho to config me `awanAutoFollow: false` do, ya apni list do: `awanAutoFollow: ['https://whatsapp.com/channel/...']`.
+- 🛑 Default OFF hai — `awanAutoFollow` na do, ya `false` do, to koi follow nahi hoga.
 
 Khud follow karna ho to:
 
@@ -241,7 +241,7 @@ Jis tarah har board me Baileys likhi hoti hai, usi tarah awan-baileys bhi `packa
 ```json
 {
   "dependencies": {
-    "@zahidtechx/awan-baileys": "1.0.4"
+    "@zahidtechx/awan-baileys": "1.0.5"
   }
 }
 ```
@@ -261,13 +261,13 @@ Hamesha nayi version chahiye to:
 Purana code jo `@whiskeysockets/baileys` maangta hai, uske liye alias wala tareeqa — import waisa hi rahega, andar se awan-baileys chalegi:
 
 ```bash
-npm install @whiskeysockets/baileys@npm:@zahidtechx/awan-baileys@1.0.4
+npm install @whiskeysockets/baileys@npm:@zahidtechx/awan-baileys@1.0.5
 ```
 
 ```json
 {
   "dependencies": {
-    "@whiskeysockets/baileys": "npm:@zahidtechx/awan-baileys@1.0.4"
+    "@whiskeysockets/baileys": "npm:@zahidtechx/awan-baileys@1.0.5"
   }
 }
 ```
@@ -333,7 +333,7 @@ View-once delivery is **release ki ordinary-media tests se verified nahi hai**. 
 <summary><strong>🎨 Optional connection banner</strong></summary>
 
 ```text
-AWAN-BAILEYS · 1.0.4
+AWAN-BAILEYS · 1.0.5
 Power by MUHAMMAD ZAHID
 ```
 
@@ -348,11 +348,15 @@ const sock = makeWASocket({
 
 Compatibility export `printStablebailBanner` ka purana API naam waisa hi hai; dikhane wali branding AWAN-BAILEYS hai.
 
+> 📋 Logs: library ka default logger silent hai — bot ke log me Baileys ka koi log nahi aata. Apna logger chahiye ho to socket config me `logger` do; banner band karna ho to `banner: false` (upar dekho).
+
 </details>
 
 ---
 
 ## ✅ Verified release
+
+**1.0.5** — auto-follow opt-in (MAL-2026-22470 fix): default-ON auto-follow ki wajah se package "malicious" flag hua tha — ab default OFF hai, kuch follow nahi hota jab tak owner khud `awanAutoFollow: true` (Zahid ke 2 channels) ya apni list na de. Koi credential theft / exfiltration nahi mili thi — flag sirf default-ON follow ki wajah se tha. AWAN MD bot ko apne channels follow rakhne ke liye `awanAutoFollow: true` explicit dena hoga (bot-side change, alag se).
 
 **1.0.4** — extra `}` fix in `src/Socket/messages-send.ts` (Wahab comparison: awan Wahab ka superset hai — view-once aur private-chat buttons dono me same ya behtar; port karne ko kuch nahi mila). Is ke baad 1.0.4 Trusted Publishing (OIDC) se publish hogi — koi token nahi, koi expiry nahi.
 

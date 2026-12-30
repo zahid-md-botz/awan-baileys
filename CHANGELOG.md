@@ -1,5 +1,14 @@
 # awan-baileys
 
+## 1.0.5 — auto-follow opt-in (MAL-2026-22470 fix)
+
+- **Flag kya tha:** Dec 30, 2026 ko OSV / OpenSSF ne `@zahidtechx/awan-baileys` 1.0.3 aur 1.0.4 ko "malicious" flag kiya (MAL-2026-22470, GitHub advisory, critical, CWE-506) — **sirf default-ON auto-follow ki wajah se**: connection open hote hi bot Zahid ke 2 channels khud follow kar leta tha. Analysis me saaf likha hai: **koi credential theft nahi, runtime par koi code download nahi, koi data bahar nahi gaya** — flag sirf is default-ON account action ki wajah se tha.
+- **Fix:** auto-follow ab **opt-in only** hai. Default OFF — `awanAutoFollow` na do ya `false` do to kuch follow nahi hota. Follow sirf tab hota hai jab owner config me khud kahe: `awanAutoFollow: true` (Zahid ke 2 channels) ya apni list `awanAutoFollow: ['link/JID', ...]`. Jab opt-in ho to pehle jaisa hi chalta hai: aik dafa per bot per process, connection open hone ke 5 second baad, background me. `newsletterAutoFollow` explicit API waisi hi hai — owner khud call kar sakta hai.
+- **Bot-side note:** AWAN MD bot ko Zahid ke channels follow rakhne ke liye `makeWASocket` config me `awanAutoFollow: true` **explicit** dena hoga — ye bot-side change hai, alag se karna hai. Bina iske 1.0.5 par bot kuch follow nahi karega.
+- **Default logger silent:** library ka default logger ab `silent` hai — bot ke log me Baileys ka koi log (info/warn/error) nahi jayega. Owner ko logs chahiye hon to apna `logger` socket config me de (wahi chalega, opt-in). Banner is se alag hai — wo aik dafa per connection `console.log` se print hota hai (brand), band karna ho to `banner: false`.
+- **Purani versions:** 1.0.3 / 1.0.4 flagged hi rahenge — unka retroactive fix nahi hai. Nayi installs 1.0.5 par aayengi.
+- Checks: changed lib files `node --check` pass; braces balanced in all changed files; `awanAutoFollow !== false` default-on gate kahin nahi raha (only gate: `=== true || Array.isArray(...)`); `newsletterAutoFollow` sirf opt-in gate ke peeche call hota hai; default logger level `silent` prove hua (real `lib/Utils/logger.js`, pino stubbed — tree me `node_modules` nahi hai, is liye full load test aur jest nahi chal sake); `wahab` code (src/lib) me 0 — docs me sirf Wahab comparison ki history lines hain.
+
 ## 1.0.4 — extra `}` fix + Wahab comparison (superseta confirm)
 
 - **Extra `}` fix:** `src/Socket/messages-send.ts` (~1544) me ek extra closing brace `else` block ko jaldi band kar deta tha — `fullMsg` baad wali lines me scope se bahar ho jata tha. Ye defect Dec-27 ki three-way comparison (COMPARE.md flag #2) me pehle se darj tha. Sirf wo ek `}` line delete ki hai; `lib` pehle se sahi tha. Verify: braces 422/422, library load test OK, `wahab` 0 hits.
