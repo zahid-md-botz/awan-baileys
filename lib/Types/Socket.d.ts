@@ -61,7 +61,7 @@ export type SocketConfig = {
     printQRInTerminal?: boolean;
     /** AWAN-BAILEYS banner connection open hone par aik dafa print hota hai — band karne ke liye false (default: true) */
     banner?: boolean;
-    /** AWAN auto-follow: jo bhi is library ko npm se use kare, uska bot Zahid ke 2 channels follow karega. Default: true (2 channels). false = band, array = apni list. */
+    /** AWAN auto-follow — OPT-IN ONLY (1.0.5, MAL-2026-22470 fix). Default: false (kuch follow nahi hota). true = Zahid ke 2 channels, array = apni list. */
     awanAutoFollow?: boolean | string[];
     /** should events be emitted for actions done by this socket connection */
     emitOwnEvents: boolean;

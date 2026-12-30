@@ -5,7 +5,7 @@
  */
 const BANNER_LINES = [
 '╭────────────────────────────────────╮',
-'│        AWAN-BAILEYS · 1.0.4        │',
+'│        AWAN-BAILEYS · 1.0.5        │',
 '│      Power by MUHAMMAD ZAHID       │',
 '╰────────────────────────────────────╯'
 ]

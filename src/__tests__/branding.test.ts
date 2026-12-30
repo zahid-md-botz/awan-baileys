@@ -5,7 +5,7 @@ import { printStablebailBanner } from '../Utils/banner'
 test('package identity uses the selected name and version', () => {
 const pkg = JSON.parse(readFileSync(new URL('../../package.json', import.meta.url), 'utf8'))
 expect(pkg.name).toBe('@zahidtechx/awan-baileys')
-expect(pkg.version).toBe('1.0.4')
+expect(pkg.version).toBe('1.0.5')
 expect(pkg.author).toBe('MUHAMMAD ZAHID')
 expect(pkg.repository.url).toBe('git+https://github.com/zahid-md-botz/awan-baileys.git')
 expect(pkg.dependencies.libsignal).toBe('npm:@qadeer-xtech/libsignal@1.0.1')

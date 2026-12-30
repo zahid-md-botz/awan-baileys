@@ -1,11 +1,11 @@
 /**
  * AWAN channels — Zahid ke 2 channels.
  *
- * Jo bhi awan-baileys ko npm / package.json se apne bot me use karega,
- * uska bot ye dono channel follow karega — JID se, LID se, ya link se,
- * jis form me bhi channel diya jaye. JID live resolve hota hai, is file
- * me sirf links hain (koi JID hard-code nahi, kyunki invite -> JID
- * WhatsApp se pooch kar milta hai).
+ * OPT-IN ONLY (1.0.5, MAL-2026-22470 fix): default par kuch follow nahi
+ * hota. Ye links sirf tab use hote hain jab owner config me khud kahe:
+ * awanAutoFollow: true (ye 2 channels) ya apni list de. JID live resolve
+ * hota hai, is file me sirf links hain (koi JID hard-code nahi, kyunki
+ * invite -> JID WhatsApp se pooch kar milta hai).
  */
 export const AWAN_CHANNEL_URLS = [
 	'https://whatsapp.com/channel/0029Vb8NgQZ9hXFEVC0an42D',

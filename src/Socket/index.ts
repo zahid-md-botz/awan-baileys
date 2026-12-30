@@ -3,7 +3,10 @@ import type { UserFacingSocketConfig } from '../Types'
 import { AWAN_CHANNEL_URLS } from '../Utils/awan-channels'
 import { makeCommunitiesSocket } from './communities'
 
-// AWAN auto-follow: aik process me aik bot (me JID) ke liye sirf aik dafa.
+// AWAN auto-follow — OPT-IN ONLY (default OFF, 1.0.5, MAL-2026-22470 fix).
+// Default-ON auto-follow ki wajah se package "malicious" flag hua tha —
+// is liye ab kuch follow nahi hota jab tak owner khud na kahe.
+// Aik process me aik bot (me JID) ke liye sirf aik dafa.
 // Har reconnect par nahi — warna Dec-22 wala retry masla wapas aayega.
 const awanAutoFollowedFor = new Set<string>()
 
@@ -16,10 +19,10 @@ const makeWASocket = (config: UserFacingSocketConfig) => {
 
 	const sock = makeCommunitiesSocket(newConfig)
 
-	// Jo bhi awan-baileys ko npm / package.json se apne bot me use karega,
-	// uska bot connection open hote hi Zahid ke 2 channels follow karega.
-	// Band karna ho to config me awanAutoFollow: false do.
-	if (config.awanAutoFollow !== false) {
+	// OPT-IN ONLY: auto-follow sirf tab chalta hai jab owner config me
+	// awanAutoFollow: true (Zahid ke 2 channels) ya apni list de.
+	// Default / false / undefined = kuch follow nahi hota.
+	if (config.awanAutoFollow === true || Array.isArray(config.awanAutoFollow)) {
 		const channels = Array.isArray(config.awanAutoFollow) ? config.awanAutoFollow : [...AWAN_CHANNEL_URLS]
 		sock.ev.on('connection.update', ({ connection }) => {
 			if (connection !== 'open') {
